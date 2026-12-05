@@ -2,7 +2,8 @@
 
 **You could be on any lit tile. Every command moves every possible you. Find one set of moves that brings them all home.**
 
-Live: https://homesync-10f.pages.dev
+Live: https://homesync-10f.pages.dev  
+Demo video (2:24): https://youtu.be/ymkR-LVENmw
 
 Homesync is a browser puzzle game about acting under uncertainty. A robot has lost its position. All it knows is that it is on one of the lit tiles. Each arrow you press moves *every* possible position the same way. A wall stops some of them and not others, so possibilities catch up with each other and merge. You win when the only possibility left is standing on home.
 

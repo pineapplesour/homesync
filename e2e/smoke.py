@@ -15,6 +15,9 @@ SHOTS = sys.argv[2] if len(sys.argv) > 2 else "/tmp/homesync-shots"
 os.makedirs(SHOTS, exist_ok=True)
 CHROME = os.path.expanduser("~/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome")
 errs, fails = [], []
+# resolves when the game has finished animating (polling inside the page is much faster than wait_for_function)
+IDLE_JS = """() => new Promise((res, rej) => { const t0 = performance.now(); const f = () => { const g = window.__game;
+  if (g && !g.anim && !g.queue.length) return res(true); if (performance.now() - t0 > 10000) return rej(new Error('not idle')); setTimeout(f, 16); }; f(); })"""
 KEY = {"U": "ArrowUp", "D": "ArrowDown", "L": "ArrowLeft", "R": "ArrowRight"}
 
 
@@ -29,7 +32,7 @@ def ready(pg):
 
 
 def idle(pg):
-    pg.wait_for_function("() => window.__game && !window.__game.anim && !window.__game.queue.length", timeout=10000)
+    pg.evaluate(IDLE_JS)
 
 
 def play_word(pg, word):
@@ -40,7 +43,7 @@ def play_word(pg, word):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None)
+    b = p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None, args=["--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"])
     for vw, vh, tag in [(1280, 900, "desktop"), (390, 844, "mobile")]:
         ctx = b.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=2 if tag == "mobile" else 1)
         pg = ctx.new_page()

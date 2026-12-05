@@ -149,25 +149,27 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "#######",
-   "#o#...#",
-   "#H..o.#",
-   "#...o.#",
-   "#.....#",
-   "#######"
+   "######",
+   "##.###",
+   "#..o.#",
+   "#....#",
+   "#.o#.#",
+   "#.#..#",
+   "#Ho#.#",
+   "######"
   ],
-  "seed": 385,
+  "seed": 2810,
   "hint": "",
   "report": {
    "id": "steps-5",
    "par": 6,
-   "solution": "UUDLLL",
-   "nodes": 116,
+   "solution": "DLDLDD",
+   "nodes": 230,
    "starts": 3,
    "limit": 30,
    "random": {
-    "rate": 0.26666666666666666,
-    "median": 18
+    "rate": 0.11666666666666667,
+    "median": 15
    },
    "greedy": {
     "rate": 1,
@@ -176,7 +178,7 @@
    },
    "pairs": 6,
    "pairsOverPar": 1,
-   "difficulty": 25
+   "difficulty": 29
   }
  },
  {
@@ -224,35 +226,36 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "########",
-   "#......#",
-   "#...o..#",
-   "#.o.#..#",
-   "#oo....#",
-   "#H.#...#",
-   "########"
+   "#######",
+   "#.....#",
+   "##..#.#",
+   "#.o...#",
+   "#..o..#",
+   "#.##..#",
+   "#o.H..#",
+   "#######"
   ],
-  "seed": 289,
+  "seed": 265,
   "hint": "",
   "report": {
    "id": "walls-1",
-   "par": 6,
-   "solution": "LDDLDL",
-   "nodes": 618,
-   "starts": 4,
+   "par": 7,
+   "solution": "DLLDDRR",
+   "nodes": 916,
+   "starts": 3,
    "limit": 30,
    "random": {
-    "rate": 0.13333333333333333,
-    "median": 25
+    "rate": 0.08333333333333333,
+    "median": 20
    },
    "greedy": {
     "rate": 1,
     "good": 1,
-    "median": 6
+    "median": 10
    },
    "pairs": 7,
-   "pairsOverPar": 1.17,
-   "difficulty": 30
+   "pairsOverPar": 1,
+   "difficulty": 31
   }
  },
  {
@@ -262,35 +265,34 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "#########",
-   "#..o.o.o#",
-   "#.......#",
-   "#..o....#",
-   "#.....o.#",
-   "#......H#",
-   "#..o..#.#",
-   "#########"
+   "######",
+   "#Ho..#",
+   "#..#.#",
+   "#oo#.#",
+   "#...##",
+   "#.#.o#",
+   "######"
   ],
-  "seed": 2738,
+  "seed": 1387,
   "hint": "",
   "report": {
    "id": "walls-2",
-   "par": 10,
-   "solution": "RRDDDDDURR",
-   "nodes": 2488,
-   "starts": 6,
-   "limit": 40,
+   "par": 7,
+   "solution": "LULUUUL",
+   "nodes": 390,
+   "starts": 4,
+   "limit": 30,
    "random": {
     "rate": 0.08333333333333333,
-    "median": 35
+    "median": 23
    },
    "greedy": {
     "rate": 1,
     "good": 1,
-    "median": 10
+    "median": 8
    },
-   "pairs": 13,
-   "pairsOverPar": 1.3,
+   "pairs": 12,
+   "pairsOverPar": 1.71,
    "difficulty": 38
   }
  },
@@ -301,36 +303,36 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "#######",
-   "##oooo#",
-   "#ooooo#",
-   "#Ho#oo#",
-   "#ooooo#",
-   "##oooo#",
-   "##o#oo#",
-   "#######"
+   "######",
+   "#...o#",
+   "#o#..#",
+   "#o#.o#",
+   "#..#H#",
+   "#.#..#",
+   "##...#",
+   "######"
   ],
-  "seed": 2933,
+  "seed": 1639,
   "hint": "",
   "report": {
    "id": "walls-3",
-   "par": 11,
-   "solution": "ULLULLDDLDU",
-   "nodes": 22132,
-   "starts": 24,
-   "limit": 44,
+   "par": 8,
+   "solution": "UURRRDDD",
+   "nodes": 542,
+   "starts": 4,
+   "limit": 32,
    "random": {
-    "rate": 0.13333333333333333,
-    "median": 33
+    "rate": 0.08333333333333333,
+    "median": 30
    },
    "greedy": {
-    "rate": 1,
-    "good": 1,
-    "median": 13
+    "rate": 0.75,
+    "good": 0.48333333333333334,
+    "median": 8
    },
-   "pairs": 16,
-   "pairsOverPar": 1.45,
-   "difficulty": 39
+   "pairs": 8,
+   "pairsOverPar": 1,
+   "difficulty": 45
   }
  },
  {
@@ -341,33 +343,33 @@
   "mode": "step",
   "grid": [
    "########",
-   "#.o.o.o#",
-   "#oo...##",
-   "#......#",
-   "#.#.o.H#",
+   "#..H#..#",
+   "#.o....#",
+   "#....oo#",
+   "#...o..#",
    "########"
   ],
-  "seed": 2062,
+  "seed": 1466,
   "hint": "",
   "report": {
    "id": "walls-4",
-   "par": 9,
-   "solution": "LDRRRRDRD",
-   "nodes": 2730,
-   "starts": 6,
-   "limit": 36,
+   "par": 8,
+   "solution": "ULLULURR",
+   "nodes": 587,
+   "starts": 4,
+   "limit": 32,
    "random": {
     "rate": 0.13333333333333333,
-    "median": 32
+    "median": 29
    },
    "greedy": {
     "rate": 1,
-    "good": 0.48333333333333334,
-    "median": 15
+    "good": 0.6,
+    "median": 11
    },
-   "pairs": 16,
-   "pairsOverPar": 1.78,
-   "difficulty": 53
+   "pairs": 12,
+   "pairsOverPar": 1.5,
+   "difficulty": 46
   }
  },
  {
@@ -377,35 +379,35 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "########",
-   "#...o..#",
-   "#..o#..#",
-   "#.H...##",
-   "#.#...o#",
-   "#....o.#",
-   "########"
+   "#########",
+   "#o#.#...#",
+   "#...#Hoo#",
+   "#....o#.#",
+   "#......o#",
+   "####.#..#",
+   "#########"
   ],
-  "seed": 2749,
+  "seed": 1811,
   "hint": "",
   "report": {
    "id": "walls-5",
-   "par": 10,
-   "solution": "ULULLLLRDD",
-   "nodes": 4601,
-   "starts": 4,
-   "limit": 40,
+   "par": 11,
+   "solution": "UULDLDRRRRU",
+   "nodes": 12341,
+   "starts": 5,
+   "limit": 44,
    "random": {
-    "rate": 0.1,
-    "median": 30
+    "rate": 0.05,
+    "median": 38
    },
    "greedy": {
-    "rate": 1,
-    "good": 0.21666666666666667,
-    "median": 16
+    "rate": 0.9833333333333333,
+    "good": 0.3,
+    "median": 21
    },
-   "pairs": 13,
-   "pairsOverPar": 1.3,
-   "difficulty": 57
+   "pairs": 15,
+   "pairsOverPar": 1.36,
+   "difficulty": 58
   }
  },
  {
@@ -450,33 +452,35 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "########",
-   "###..###",
-   "##~.##H#",
-   "##~o#..#",
-   "###~.oo#",
-   "########"
+   "######",
+   "#H~oo#",
+   "#o~o~#",
+   "#~o~o#",
+   "#oooo#",
+   "###oo#",
+   "#~ooo#",
+   "######"
   ],
-  "seed": 522,
+  "seed": 1144,
   "hint": "",
   "report": {
    "id": "ice-2",
-   "par": 6,
-   "solution": "DRRURU",
-   "nodes": 113,
-   "starts": 3,
+   "par": 7,
+   "solution": "RUUUULL",
+   "nodes": 1138,
+   "starts": 15,
    "limit": 30,
    "random": {
-    "rate": 0.08333333333333333,
-    "median": 23
+    "rate": 0.11666666666666667,
+    "median": 17
    },
    "greedy": {
     "rate": 1,
     "good": 1,
-    "median": 7
+    "median": 9
    },
-   "pairs": 7,
-   "pairsOverPar": 1.17,
+   "pairs": 8,
+   "pairsOverPar": 1.14,
    "difficulty": 32
   }
  },
@@ -488,34 +492,33 @@
   "mode": "step",
   "grid": [
    "#######",
-   "#o~~.~#",
-   "#.o#..#",
-   "#~.o#.#",
-   "#.~#o.#",
-   "#.Ho~##",
+   "#o#ooo#",
+   "#ooooo#",
+   "#o~##o#",
+   "##oHoo#",
    "#######"
   ],
-  "seed": 1833,
+  "seed": 776,
   "hint": "",
   "report": {
    "id": "ice-3",
-   "par": 7,
-   "solution": "DDLDLLR",
-   "nodes": 1184,
-   "starts": 5,
-   "limit": 30,
+   "par": 9,
+   "solution": "DRDDLLDLR",
+   "nodes": 1992,
+   "starts": 14,
+   "limit": 36,
    "random": {
-    "rate": 0.15,
-    "median": 18
+    "rate": 0.06666666666666667,
+    "median": 26
    },
    "greedy": {
     "rate": 1,
     "good": 1,
-    "median": 8
+    "median": 12
    },
-   "pairs": 13,
-   "pairsOverPar": 1.86,
-   "difficulty": 38
+   "pairs": 15,
+   "pairsOverPar": 1.67,
+   "difficulty": 41
   }
  },
  {
@@ -525,34 +528,36 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "#######",
-   "##o.~~#",
-   "#.#o.##",
-   "#o.Hoo#",
-   "#o~~.~#",
-   "#######"
+   "######",
+   "#~~Ho#",
+   "##~oo#",
+   "#~oo##",
+   "#oo#o#",
+   "#~~oo#",
+   "#oooo#",
+   "######"
   ],
-  "seed": 1372,
+  "seed": 1573,
   "hint": "",
   "report": {
    "id": "ice-4",
-   "par": 8,
-   "solution": "RDRDRULL",
-   "nodes": 1050,
-   "starts": 6,
-   "limit": 32,
+   "par": 9,
+   "solution": "DLLURUULR",
+   "nodes": 1291,
+   "starts": 14,
+   "limit": 36,
    "random": {
-    "rate": 0.2,
-    "median": 30
+    "rate": 0.11666666666666667,
+    "median": 27
    },
    "greedy": {
     "rate": 1,
-    "good": 0.5333333333333333,
-    "median": 12
+    "good": 1,
+    "median": 13
    },
-   "pairs": 12,
-   "pairsOverPar": 1.5,
-   "difficulty": 46
+   "pairs": 22,
+   "pairsOverPar": 2.44,
+   "difficulty": 47
   }
  },
  {
@@ -562,35 +567,34 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "#######",
-   "#.#o#.#",
-   "#~...~#",
-   "#..#~##",
-   "#.Ho.~#",
-   "#.o.~.#",
-   "#..~..#",
-   "#######"
+   "#########",
+   "#.#oo...#",
+   "#....#..#",
+   "#.....H.#",
+   "#~#....o#",
+   "#.o.o.#.#",
+   "#########"
   ],
-  "seed": 2923,
+  "seed": 1986,
   "hint": "",
   "report": {
    "id": "ice-5",
-   "par": 8,
-   "solution": "DRUUDLUL",
-   "nodes": 899,
-   "starts": 3,
-   "limit": 32,
+   "par": 10,
+   "solution": "DRRDRUURRL",
+   "nodes": 17476,
+   "starts": 5,
+   "limit": 40,
    "random": {
-    "rate": 0.18333333333333332,
-    "median": 23
+    "rate": 0.08333333333333333,
+    "median": 30
    },
    "greedy": {
     "rate": 1,
-    "good": 0,
-    "median": 15
+    "good": 0.23333333333333334,
+    "median": 17
    },
-   "pairs": 12,
-   "pairsOverPar": 1.5,
+   "pairs": 16,
+   "pairsOverPar": 1.6,
    "difficulty": 60
   }
  },
@@ -637,33 +641,34 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "########",
-   "#..#o.o#",
-   "#..##.>#",
-   "#^....H#",
-   "#>.o.<##",
-   "########"
+   "#########",
+   "#^.o.o.##",
+   "#..o<.o.#",
+   "#..o#...#",
+   "#.>....v#",
+   "##.##..H#",
+   "#########"
   ],
-  "seed": 951,
+  "seed": 1782,
   "hint": "",
   "report": {
    "id": "belts-2",
-   "par": 6,
-   "solution": "URRRDD",
-   "nodes": 111,
-   "starts": 3,
+   "par": 7,
+   "solution": "DDDRRRR",
+   "nodes": 1362,
+   "starts": 5,
    "limit": 30,
    "random": {
-    "rate": 0.11666666666666667,
+    "rate": 0.1,
     "median": 21
    },
    "greedy": {
     "rate": 1,
     "good": 1,
-    "median": 8
+    "median": 9
    },
    "pairs": 9,
-   "pairsOverPar": 1.5,
+   "pairsOverPar": 1.29,
    "difficulty": 34
   }
  },
@@ -674,34 +679,34 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "#########",
-   "#H^ooooo#",
-   "###^oooo#",
-   "##oooooo#",
-   "#^oooooo#",
-   "#########"
+   "#######",
+   "#o#.ov#",
+   "#H.#oo#",
+   "##...##",
+   "#.o.o.#",
+   "#######"
   ],
-  "seed": 1648,
+  "seed": 556,
   "hint": "",
   "report": {
    "id": "belts-3",
-   "par": 9,
-   "solution": "URULLLLLL",
-   "nodes": 2314,
-   "starts": 21,
-   "limit": 36,
+   "par": 10,
+   "solution": "UURLDLLULD",
+   "nodes": 1082,
+   "starts": 6,
+   "limit": 40,
    "random": {
-    "rate": 0.18333333333333332,
-    "median": 30
+    "rate": 0.016666666666666666,
+    "median": 26
    },
    "greedy": {
     "rate": 1,
     "good": 1,
-    "median": 14
+    "median": 10
    },
-   "pairs": 16,
-   "pairsOverPar": 1.78,
-   "difficulty": 39
+   "pairs": 18,
+   "pairsOverPar": 1.8,
+   "difficulty": 44
   }
  },
  {
@@ -711,35 +716,35 @@
   "name": "",
   "mode": "step",
   "grid": [
-   "#########",
-   "#H.#.oo.#",
-   "#...#...#",
-   "#.o...#.#",
-   "#......##",
-   "#<.#....#",
-   "#^.>#.###",
-   "#########"
+   "#######",
+   "#..o..#",
+   "#o..^>#",
+   "##....#",
+   "##.#.##",
+   "##oH.o#",
+   "#o...##",
+   "#######"
   ],
-  "seed": 1366,
+  "seed": 2764,
   "hint": "",
   "report": {
    "id": "belts-4",
    "par": 11,
-   "solution": "UUDLDLLULUL",
-   "nodes": 2162,
-   "starts": 3,
+   "solution": "DLDRRDRDDLU",
+   "nodes": 11405,
+   "starts": 5,
    "limit": 44,
    "random": {
-    "rate": 0.016666666666666666,
-    "median": 39
+    "rate": 0,
+    "median": null
    },
    "greedy": {
-    "rate": 0.9833333333333333,
-    "good": 0.7333333333333333,
-    "median": 15
+    "rate": 1,
+    "good": 0.6,
+    "median": 17
    },
-   "pairs": 17,
-   "pairsOverPar": 1.55,
+   "pairs": 13,
+   "pairsOverPar": 1.18,
    "difficulty": 50
   }
  },
@@ -826,34 +831,35 @@
   "mode": "tilt",
   "grid": [
    "#########",
-   "##......#",
-   "#...#.#.#",
-   "#...o#o.#",
-   "#o.#....#",
-   "#..#H#.##",
+   "#.......#",
+   "#....#..#",
+   "#.#..#..#",
+   "##..o.o##",
+   "#H.##...#",
+   "####...o#",
    "#########"
   ],
-  "seed": 1275,
+  "seed": 101136,
   "hint": "",
   "report": {
    "id": "tilt-2",
-   "par": 6,
-   "solution": "RURDLD",
-   "nodes": 48,
+   "par": 9,
+   "solution": "RDRULULDL",
+   "nodes": 55,
    "starts": 3,
-   "limit": 30,
+   "limit": 36,
    "random": {
-    "rate": 0.2833333333333333,
-    "median": 23
+    "rate": 0.03333333333333333,
+    "median": 34
    },
    "greedy": {
     "rate": 1,
-    "good": 0.7333333333333333,
-    "median": 8
+    "good": 0.9166666666666666,
+    "median": 11
    },
-   "pairs": 8,
-   "pairsOverPar": 1.33,
-   "difficulty": 35
+   "pairs": 9,
+   "pairsOverPar": 1,
+   "difficulty": 37
   }
  },
  {
@@ -900,35 +906,35 @@
   "name": "",
   "mode": "tilt",
   "grid": [
-   "######",
-   "##..o#",
-   "#.o#.#",
-   "#o..o#",
-   "#o...#",
-   "#...##",
-   "#.#H.#",
-   "######"
+   "#########",
+   "#.#...H##",
+   "#.##....#",
+   "#o..###.#",
+   "#..#..o.#",
+   "#...#..##",
+   "#..o...##",
+   "#########"
   ],
-  "seed": 101194,
+  "seed": 101137,
   "hint": "",
   "report": {
    "id": "tilt-4",
-   "par": 6,
-   "solution": "RULDRD",
-   "nodes": 46,
-   "starts": 5,
-   "limit": 30,
+   "par": 8,
+   "solution": "DRURULUR",
+   "nodes": 62,
+   "starts": 3,
+   "limit": 32,
    "random": {
-    "rate": 0.15,
-    "median": 20
+    "rate": 0.11666666666666667,
+    "median": 24
    },
    "greedy": {
     "rate": 1,
     "good": 0.21666666666666667,
-    "median": 15
+    "median": 13
    },
    "pairs": 8,
-   "pairsOverPar": 1.33,
+   "pairsOverPar": 1,
    "difficulty": 51
   }
  },

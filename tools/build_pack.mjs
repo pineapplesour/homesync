@@ -2,7 +2,7 @@
 // usage: node tools/build_pack.mjs v1|v2 OUT.json
 //   v1 = my first design rule: spread each chapter across optimal length (par) and order by par.
 //   v2 = rule after the first playtest: order by measured difficulty, drop "mashable" levels (random bot wins
-//        >= 20% of runs), drop levels where the merge-two-at-a-time bot gets trapped, and avoid
+//        >= 20% of runs; the candidate filter uses < 12% on 30 runs to leave a margin), drop levels where the merge-two-at-a-time bot gets trapped, and avoid
 //        difficulty drops inside a chapter. See LAB.md.
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseLevel } from "../site/engine.js";
@@ -35,7 +35,7 @@ for (const ch of CH) {
     picks = spread(pool, ch.n);
     picks.sort((a, b) => a.report.par - b.report.par);
   } else {
-    pool = pool.filter((c) => c.report.random.rate < 0.2 && c.report.pairs !== null && c.report.starts <= 24);
+    pool = pool.filter((c) => c.report.random.rate < 0.12 && c.report.pairs !== null && c.report.starts <= 24);
     const [lo, hi] = RAMP[ch.id];
     pool = pool.filter((c) => c.report.difficulty >= lo && c.report.difficulty <= hi);
     pool.sort((a, b) => a.report.difficulty - b.report.difficulty || a.seed - b.seed);

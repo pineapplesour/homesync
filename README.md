@@ -30,8 +30,8 @@ Four level packs are kept in `tools/packs/`:
 
 1. **v1** ordered each chapter by optimal length. Bots found a hand-made level 2 that was much harder than the levels after it, and par turned out to be a poor guide to difficulty.
 2. **v2** fixed level 2, but the fix was so easy that random mashing won 52% of runs.
-3. **v3** uses a third version of that level (random wins 15%) and orders chapters by measured difficulty.
-4. **v4** came after the AI first-timer test. The AI reached par on 0 of 5 ice levels but 5 of 5 tilt levels, while the bots rated ice the easiest mechanic. So ice moved to the last chapter, and the rules text now says home is an ordinary tile (the AI misread it).
+3. **v3** uses a third version of that level (random wins 15%) and orders chapters by the bot difficulty score.
+4. **v4** came after the AI first-timer test. The AI reached par on 0 of 5 ice levels but 5 of 5 tilt levels, while the bots rated ice no harder than belts or tilt (mean difficulty 37 vs 41 and 41). So ice moved to the last chapter, and the rules text now says home is an ordinary tile (the AI misread it).
 
 The difficulty formula and a weight-sensitivity check are on the Lab page. The bots and the AI agree only weakly (rank correlation 0.14), so the score is used as a filter, not as a validated difficulty measure. None of these testers are people. A human playtest is the next step.
 
@@ -58,7 +58,7 @@ No build step, no dependencies at runtime, no accounts, no tracking.
 
 ## Credits and reused parts
 
-Built solo by Hyeongbin Park (Yonsei University student) during the Silicon Valley Buildathon, November-December 2026. All code and levels are original.
+Built solo by Hyeongbin Park (Yonsei University student) during the Silicon Valley Buildathon, December 2026. All code and levels were written during the event; much of the code was written with Claude Code under my direction, and the rules, hand-made levels and test decisions are mine.
 
 - [Pretendard](https://github.com/orioncactus/pretendard) font (SIL Open Font License), loaded from jsDelivr
 - Color palette inspired by the Toss design system (TDS)

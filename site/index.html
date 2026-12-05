@@ -135,7 +135,7 @@
 <template id="tpl-lab">
   <section class="lab">
     <h1>Lab: how this was tested</h1>
-    <p class="lead small">I could not watch hundreds of people play, so before anyone played, an exact solver and three simulated players played every level, and a small AI model played the whole campaign for the first time while commenting out loud. This page shows what each test found and what I changed. Everything here is recomputed by scripts in the repository (<code>tools/build_pack.mjs</code>, <code>tools/ai_playtest.sh</code>).</p>
+    <p class="lead small">I could not watch hundreds of people play, so before anyone played, an exact solver and three simulated players played every level, and a small AI model that had never seen the levels played the whole campaign from the rules text, commenting as it went. This page shows what each test found and what I changed. Everything here is recomputed by scripts in the repository (<code>tools/build_pack.mjs</code>, <code>tools/ai_playtest.sh</code>).</p>
     <div class="card">
       <h3>The testers</h3>
       <div class="testers">
@@ -160,10 +160,11 @@
       <div class="row"><select id="lab-level"></select><button class="btn primary" id="lab-run">Run 60 playtests</button></div>
       <div id="lab-out"></div>
     </div>
+    <div class="card" id="lab-teach"></div>
     <div class="card">
       <h3>Why this puzzle is real</h3>
-      <p>A sequence that brings every state of a machine to the same state is called a <b>synchronizing word</b> (or reset sequence). Factories use the same idea to orient parts without sensors: a fixed series of pushes or tilts turns a tray of parts in unknown poses into one known pose. In theory, the <b>&#268;ern&yacute; conjecture</b> says a synchronizing machine with n states always has a reset word of length at most (n-1)&sup2;. It was posed in the 1960s and is still open.</p>
-      <p class="note">Sources: J. &#268;ern&yacute; (1964); D. Eppstein, "Reset sequences for monotonic automata", SIAM J. Computing 19(3), 1990; M. V. Volkov, "Synchronizing automata and the &#268;ern&yacute; conjecture", LATA 2008.</p>
+      <p>A sequence that brings every state of a machine to the same state is called a <b>synchronizing word</b> (or reset sequence). Robotics uses the same idea to orient parts without sensors: a fixed series of pushes or tilts turns parts in unknown poses into one known pose (Erdmann and Mason 1988; Goldberg 1993). In theory, the <b>&#268;ern&yacute; conjecture</b> says a synchronizing machine with n states always has a reset word of length at most (n-1)&sup2;. It was posed in the 1960s and is still open.</p>
+      <p class="note">Sources: J. &#268;ern&yacute; (1964); D. Eppstein, "Reset sequences for monotonic automata", SIAM J. Computing 19(3), 1990; M. V. Volkov, "Synchronizing automata and the &#268;ern&yacute; conjecture", LATA 2008; M. Erdmann and M. Mason, "An exploration of sensorless manipulation", IEEE J. Robotics and Automation 4(4), 1988; K. Goldberg, "Orienting polygonal parts without sensors", Algorithmica 10, 1993.</p>
     </div>
   </section>
 </template>

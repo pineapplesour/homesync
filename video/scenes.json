@@ -25,11 +25,11 @@
  },
  {
   "id": "lab2",
-  "say": "The first test surprised me. My hand-made level two was harder than the levels after it, and my first fix made it so easy that random mashing won half the time. The third version, with two pillars, sits where it should. I also reordered every chapter by measured difficulty instead of by length."
+  "say": "The first test surprised me. My hand-made level two was harder than the levels after it, and my first fix made it so easy that random mashing won half the time. The third version, with two pillars, sits where it should. I also reordered every chapter by the bots' difficulty score instead of by length."
  },
  {
   "id": "ai",
-  "say": "Bots only know my formula, so a third tester was a small AI model, playing every level for the first time from the rules text alone. It solved all of them at par on tilt, but none at par on ice, which my bots had rated easy. So ice became the last chapter, and I rewrote the rule it misread: home is an ordinary tile."
+  "say": "Bots only know my formula, so a third tester was a small AI model that had never seen the levels, playing each one from the rules text alone. It solved all of them at par on tilt, but none at par on ice, which my bots had rated no harder than the rest. So ice became the last chapter, and I rewrote the rule it misread: home is an ordinary tile."
  },
  {
   "id": "make",

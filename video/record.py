@@ -21,8 +21,10 @@ KEY = {"U": "ArrowUp", "D": "ArrowDown", "L": "ArrowLeft", "R": "ArrowRight"}
 scenes = json.load(open(os.path.join(HERE, "scenes.json")))
 for s in scenes:
     mp3 = os.path.join(OUT, f"tts_{s['id']}.mp3")
-    if not os.path.exists(mp3):
+    said = mp3[:-4] + ".txt"  # regenerate when the narration text changed
+    if not os.path.exists(mp3) or not os.path.exists(said) or open(said).read() != s["say"]:
         subprocess.run([EDGE, "--voice", VOICE, "--rate=+2%", "--text", s["say"], "--write-media", mp3], check=True, capture_output=True)
+        open(said, "w").write(s["say"])
     s["dur"] = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3], capture_output=True, text=True).stdout)
     print(s["id"], round(s["dur"], 1), flush=True)
 

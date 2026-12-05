@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8897/").rstrip("/") + "/"
 SHOTS = sys.argv[2] if len(sys.argv) > 2 else "/tmp/homesync-shots"
 os.makedirs(SHOTS, exist_ok=True)
+print("TARGET", BASE, time.strftime("%Y-%m-%d %H:%M:%S"), flush=True)
 CHROME = os.path.expanduser("~/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome")
 errs, fails = [], []
 # resolves when the game has finished animating (polling inside the page is much faster than wait_for_function)
@@ -155,6 +156,9 @@ with sync_playwright() as p:
             check(pg.locator("#lab-chart polyline").count() == 2, "lab chart draws first pack and current pack")
             check("Sensitivity" in pg.inner_text("#lab-formula"), "lab shows the formula and sensitivity analysis")
             check(pg.locator("#lab-l2 canvas").count() == 3, "lab shows the three versions of level 'Opposite ends'")
+            check(pg.locator("#t-board").count() == 1 and "|S0| = 4" in pg.inner_text("#t-step").replace("\n", " ").replace("S\n0", "S0"), "classroom card starts with |S0| = 4 on level 1-2")
+            for _ in range(10): pg.click("#t-next") if pg.is_enabled("#t-next") else None
+            check("synchronized" in pg.inner_text("#t-step"), "classroom card steps the solver word to one state on home")
             pg.click("#lab-run")
             pg.wait_for_selector("#lab-out .kv", timeout=30000)
             check("Difficulty" in pg.inner_text("#lab-out"), "lab runs bots in the browser")

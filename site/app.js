@@ -550,10 +550,11 @@ function viewLab() {
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Difficulty per level, first pack and current pack">`;
   for (const d of [0, 25, 50, 75, 100]) svg += `<line x1="${L}" x2="${W - 12}" y1="${Y(d)}" y2="${Y(d)}" stroke="#e5e8eb"/><text x="${L - 8}" y="${Y(d) + 4}" font-size="11" text-anchor="end" fill="#8b95a1">${d}</text>`;
   let prev = null;
-  now.forEach((l, i) => { if (l.chapter !== prev && i) svg += `<line x1="${X(i - 0.5)}" x2="${X(i - 0.5)}" y1="${T}" y2="${H - B}" stroke="#d1d6db" stroke-dasharray="3 4"/>`; if (l.chapter !== prev) svg += `<text x="${X(i)}" y="${H - 10}" font-size="11" fill="#6b7684">${{ steps: "First steps", walls: "Walls", ice: "Ice", belts: "Belts", tilt: "Tilt" }[l.chapter]}</text>`; prev = l.chapter; });
+  const cur = PT.v4 || now; // chart shows the order players get today (v4: ice moved last after the AI test)
+  cur.forEach((l, i) => { if (l.chapter !== prev && i) svg += `<line x1="${X(i - 0.5)}" x2="${X(i - 0.5)}" y1="${T}" y2="${H - B}" stroke="#d1d6db" stroke-dasharray="3 4"/>`; if (l.chapter !== prev) svg += `<text x="${X(i)}" y="${H - 10}" font-size="11" fill="#6b7684">${{ steps: "First steps", walls: "Walls", ice: "Ice", belts: "Belts", tilt: "Tilt" }[l.chapter]}</text>`; prev = l.chapter; });
   const line = (p, col, dash) => `<polyline fill="none" stroke="${col}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6 5"' : ""} points="${p.map((l, i) => `${X(i)},${Y(l.difficulty)}`).join(" ")}"/>` + p.map((l, i) => `<circle cx="${X(i)}" cy="${Y(l.difficulty)}" r="3.5" fill="${col}"><title>${l.id}: difficulty ${l.difficulty}, par ${l.par}</title></circle>`).join("");
-  svg += line(v1, "#b0b8c1", true) + line(now, "#3182f6", false);
-  svg += `<g font-size="12" font-weight="700"><rect x="${W - 250}" y="${T + 6}" width="12" height="4" fill="#b0b8c1"/><text x="${W - 232}" y="${T + 12}" fill="#6b7684">First pack (ordered by par)</text><rect x="${W - 250}" y="${T + 24}" width="12" height="4" fill="#3182f6"/><text x="${W - 232}" y="${T + 30}" fill="#3182f6">Now (ordered by measured difficulty)</text></g></svg>`;
+  svg += line(v1, "#b0b8c1", true) + line(cur, "#3182f6", false);
+  svg += `<g font-size="12" font-weight="700"><rect x="${W - 330}" y="${T + 6}" width="12" height="4" fill="#b0b8c1"/><text x="${W - 312}" y="${T + 12}" fill="#6b7684">v1: first pack, ordered by par</text><rect x="${W - 330}" y="${T + 24}" width="12" height="4" fill="#3182f6"/><text x="${W - 312}" y="${T + 30}" fill="#3182f6">v4 (now): bot-score order, ice moved last</text></g></svg>`;
   $("#lab-chart").innerHTML = svg;
   const sens = sensitivity(now);
   $("#lab-formula").innerHTML = `<b>Difficulty (0-100)</b> = 100 &times; (0.35 &middot; min(1, par/30) + 0.25 &middot; (1 &minus; random win rate) + 0.25 &middot; (1 &minus; share of greedy runs within 1.5&times; par) + 0.15 &middot; min(1, (pairs moves / par &minus; 1) / 1.5)), from 60 seeded runs per bot. The weights are my assumption. <b>Sensitivity:</b> changing every weight by up to &plusmn;50% (500 random draws) swaps on average ${sens.meanSwaps.toFixed(1)} of the ${sens.pairs} neighbouring generated-level pairs (worst draw: ${sens.worst}), so the ordering does not hinge on the exact weights. It is a model of difficulty, not a measurement of people.`;
@@ -566,13 +567,14 @@ function viewLab() {
   const sp = sameParSpread([v1, now], 6);
   $("#lab-findings").innerHTML = `<h3>What each test found, and what changed</h3><ul class="findings">
   <li><b>Test 1: level 2 was a wall.</b> "Opposite ends" scored ${v1[1].difficulty}/100 while the level after it scored ${v1[2].difficulty}. Redesigned (see above).</li>
-  <li><b>Test 1: optimal length alone did not predict difficulty.</b> I first ordered each chapter by par, but levels with the same par of 6 range from ${sp.lo} to ${sp.hi} in difficulty (${sp.n} levels). Chapters are now ordered by measured difficulty, with a band per chapter so each new mechanic restarts a little lower.</li>
+  <li><b>Test 1: optimal length alone did not predict difficulty.</b> I first ordered each chapter by par, but levels with the same par of 6 range from ${sp.lo} to ${sp.hi} in difficulty (${sp.n} levels). Chapters are now ordered by the bot difficulty score, with a band per chapter so each new mechanic restarts a little lower.</li>
   <li><b>Steps backwards inside a chapter</b> (a level easier than the one before it): ${s1.drops} of ${s1.pairs} in the first pack, ${s3.drops} of ${s3.pairs} now, all in chapter 1, where the hand-made tutorial levels come in teaching order rather than difficulty order. Biggest jump between neighbours: ${s1.biggest.d > 0 ? "+" : ""}${s1.biggest.d} (${s1.biggest.a} &rarr; ${s1.biggest.b}) then, ${s3.biggest.d > 0 ? "+" : ""}${s3.biggest.d} now.</li>
   <li><b>Mashable puzzles</b> (generated levels where random arrows win in 20%+ of runs): ${s1.mashable.length} then (${s1.mashable.join(", ") || "none"}), ${s3.mashable.length} now. Hand-made tutorial and chapter-opening levels are allowed to be easy.</li>
   <li><b>Test 2: my first fix was too easy</b> (random wins ${Math.round(v2[1].random * 100)}%), so the mashable check now applies to my own hand-made levels too.</li>
   <li><b>Dead ends.</b> 6 of the 1,816 generated candidates (belt and tilt levels) trap the merge-two-at-a-time strategy. The build rule keeps them out, and the game warns you the moment a possibility can no longer reach home.</li>
   </ul>`;
   renderAI();
+  renderTeach();
   const sel = $("#lab-level");
   sel.innerHTML = LEVELS.map((l) => `<option value="${l.id}">${l.id}${l.name ? " " + l.name : ""}</option>`).join("");
   sel.value = "walls-4";
@@ -585,6 +587,36 @@ function viewLab() {
       $("#lab-out").innerHTML = `<div class="kv"><span>Solver par</span><span>${p.par} (${p.nodes.toLocaleString()} states)</span><span>Difficulty</span><span>${p.difficulty}/100</span><span>Time</span><span>${Math.round(performance.now() - t0)} ms</span></div>${bars(p)}<p class="sol">Solver: ${[...p.solution].map((x) => ARROW[x]).join(" ")}</p>`;
     }, 20);
   };
+}
+
+// Classroom card: the formal definition, played out one letter at a time on level 1-2.
+function renderTeach() {
+  const box = $("#lab-teach");
+  const l = LEVELS.find((x) => x.id === "steps-2");
+  if (!box || !l) return;
+  const lv = parseLevel(l), word = solve(lv).word;
+  const name = (c) => `(${c % lv.w},${(c / lv.w) | 0})`;
+  // track which starting tiles are in each possibility, so merged ones show their count
+  const sets = [lv.starts.map((c) => [c, 1])];
+  for (const d of word) {
+    const m = new Map();
+    for (const [c, n] of sets[sets.length - 1]) { const t = step(lv, [c], d)[0]; m.set(t, (m.get(t) || 0) + n); }
+    sets.push([...m.entries()].sort((a, b) => a[0] - b[0]));
+  }
+  let k = 0;
+  box.innerHTML = `<h3>For a classroom: the definition, one letter at a time</h3>
+  <p class="note">A board is a finite automaton: the states Q are the open tiles, the letters are U, D, L, R, and &delta;(q, a) is where a robot on tile q ends up after command a. A word w is <b>synchronizing</b> if &delta;(Q<sub>0</sub>, w) is a single state. Here Q<sub>0</sub> is the set of lit tiles of level 1-2 and w is the solver's word <b>${word}</b>. Step through it and watch the set shrink.</p>
+  <div class="teach"><canvas id="t-board"></canvas><div><div class="t-step" id="t-step"></div><div class="row"><button class="btn soft" id="t-prev">Previous letter</button><button class="btn primary" id="t-next">Next letter</button></div>
+  <p class="note">Try in class: ask students to predict |S<sub>k+1</sub>| before pressing. A letter can only keep the set the same size or shrink it (two robots never split), which is why the size can be used as progress.</p></div></div>`;
+  const draw = () => {
+    const S = sets[k];
+    drawBoard($("#t-board"), lv, { groups: S.map(([c, n], i) => ({ id: i, n, path: [xy(lv, c)] })), starts: false, maxW: 300, maxH: 240 });
+    $("#t-step").innerHTML = `<div class="eyebrow">S<sub>${k}</sub> = &delta;(Q<sub>0</sub>, ${k ? word.slice(0, k) : "&epsilon;"})</div><b>{ ${S.map(([c]) => name(c)).join(", ")} }</b><span class="t-size">|S<sub>${k}</sub>| = ${S.length}${k === word.length ? " &rarr; synchronized, and on home" : ""}</span>`;
+    $("#t-prev").disabled = k === 0; $("#t-next").disabled = k === word.length;
+  };
+  $("#t-prev").onclick = () => { k = Math.max(0, k - 1); draw(); };
+  $("#t-next").onclick = () => { k = Math.min(word.length, k + 1); draw(); };
+  draw();
 }
 
 function renderAI() {

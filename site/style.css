@@ -206,3 +206,8 @@ select { height: 48px; border-radius: 14px; border: 0; background: var(--g100); 
 .lab .findings { padding-left: 20px; }
 .learn { font-size: 14px; line-height: 1.55; color: var(--g700); margin: -4px 0 14px; max-width: 760px; }
 .learn b { color: var(--g900); }
+.teach { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 10px; }
+.teach canvas { border-radius: 10px; background: #fff; max-width: 100%; height: auto !important; }
+.t-step { background: var(--g50); border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 15px; word-break: break-word; }
+.t-step b { display: block; margin: 4px 0; } .t-size { color: var(--g600); font-size: 14px; }
+@media (max-width: 640px) { .teach { grid-template-columns: 1fr; } }

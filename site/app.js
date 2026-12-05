@@ -326,11 +326,19 @@ function viewLevels() {
   if (firstOpen && firstOpen !== LEVELS[0].id) { cta.href = `#/play/${firstOpen}`; cta.textContent = "Continue"; }
 }
 
+// Shown under the title of a level that has no hint of its own, so every screen restates its chapter's rule.
+const TIP = {
+  steps: "Walls stop some guesses and not others. That is how they merge.",
+  walls: "Pick two guesses, make them meet, then bring the next one in.",
+  belts: "Belts push a guess one more tile after it lands. Watch where they send each one.",
+  tilt: "Tilt level: every press slides everyone until they hit a wall.",
+  ice: "Ice: a guess keeps sliding until it leaves the ice or hits a wall.",
+};
 function levelCtx(l) {
   const i = LEVELS.indexOf(l), chIdx = [...new Set(LEVELS.map((x) => x.chapter))].indexOf(l.chapter);
   const inCh = LEVELS.filter((x) => x.chapter === l.chapter).indexOf(l);
   const next = LEVELS[i + 1];
-  return { kind: "level", key: l.id, par: l.par, hint: l.hint, title: `${chIdx + 1}-${inCh + 1}${l.name ? " " + l.name : ""}`, eyebrow: `Chapter ${chIdx + 1}: ${l.chapterTitle}`, next: next ? `#/play/${next.id}` : null, showLegend: i === 0 };
+  return { kind: "level", key: l.id, par: l.par, hint: l.hint || TIP[l.chapter] || "", title: `${chIdx + 1}-${inCh + 1}${l.name ? " " + l.name : ""}`, eyebrow: `Chapter ${chIdx + 1}: ${l.chapterTitle}`, next: next ? `#/play/${next.id}` : null, showLegend: i === 0 };
 }
 
 // One square per move: blue when that move merged possibilities, white when it did not, then a house.
@@ -557,7 +565,7 @@ function viewLab() {
   svg += `<g font-size="12" font-weight="700"><rect x="${W - 330}" y="${T + 6}" width="12" height="4" fill="#b0b8c1"/><text x="${W - 312}" y="${T + 12}" fill="#6b7684">v1: first pack, ordered by par</text><rect x="${W - 330}" y="${T + 24}" width="12" height="4" fill="#3182f6"/><text x="${W - 312}" y="${T + 30}" fill="#3182f6">v4 (now): bot-score order, ice moved last</text></g></svg>`;
   $("#lab-chart").innerHTML = svg;
   const sens = sensitivity(now);
-  $("#lab-formula").innerHTML = `<b>Difficulty (0-100)</b> = 100 &times; (0.35 &middot; min(1, par/30) + 0.25 &middot; (1 &minus; random win rate) + 0.25 &middot; (1 &minus; share of greedy runs within 1.5&times; par) + 0.15 &middot; min(1, (pairs moves / par &minus; 1) / 1.5)), from 60 seeded runs per bot. The weights are my assumption. <b>Sensitivity:</b> changing every weight by up to &plusmn;50% (500 random draws) swaps on average ${sens.meanSwaps.toFixed(1)} of the ${sens.pairs} neighbouring generated-level pairs (worst draw: ${sens.worst}), so the ordering does not hinge on the exact weights. It is a model of difficulty, not a measurement of people.`;
+  $("#lab-formula").innerHTML = `<b>Difficulty (0-100)</b> = 100 &times; (0.35 &middot; min(1, par/30) + 0.25 &middot; (1 &minus; random win rate) + 0.25 &middot; (1 &minus; share of greedy runs within 1.5&times; par) + 0.15 &middot; min(1, (pairs moves / par &minus; 1) / 1.5)), from 60 seeded runs per bot. The weights are my assumption. <b>Sensitivity:</b> changing every weight by up to &plusmn;50% (500 random draws) swaps on average ${sens.meanSwaps.toFixed(1)} of the ${sens.pairs} neighbouring generated-level pairs (worst draw: ${sens.worst}), so the ordering does not hinge on the exact weights. That shows the order is stable, not that it is right (see the AI test below). It is a model of difficulty, not a measurement of people.`;
   // level 2 across tests
   const l2 = [["First pack", v1[1]], ["Fix 1", v2[1]], ["Now", now.find((l) => l.name === "Opposite ends")]];
   $("#lab-l2").innerHTML = `<h3>One level, three tests: "Opposite ends"</h3><div class="l2">${l2.map(([t, l], i) => `<div><div class="eyebrow">${t}</div><canvas id="l2c${i}"></canvas><div class="kv"><span>Par</span><span>${l.par}</span><span>Difficulty</span><span>${l.difficulty}</span><span>Random wins</span><span>${Math.round(l.random * 100)}%</span><span>Greedy &le; 1.5&times; par</span><span>${Math.round(l.greedy * 100)}%</span></div></div>`).join("")}</div>

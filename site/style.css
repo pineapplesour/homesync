@@ -183,8 +183,10 @@ select { height: 48px; border-radius: 14px; border: 0; background: var(--g100); 
   .counter .k { font-size: 10px; }
   .titles h2 { font-size: 18px; }
   .board-wrap { padding: 8px; border-radius: 18px; }
-  .controls { justify-content: center; }
-  .tools { justify-content: center; }
+  .controls { flex-direction: column-reverse; align-items: stretch; gap: 12px; }
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tools .btn { padding: 0 8px; } .tools #b-legend { grid-column: 1 / -1; height: 36px; }
+  .pad { margin: 0 auto; }
   .pad { grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 56px); }
   .bar { grid-template-columns: 90px 1fr 50px; }
 }

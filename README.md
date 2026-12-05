@@ -23,7 +23,7 @@ Under the hood this is a real problem: a sequence that sends every state of a ma
 | --- | --- | --- |
 | Unit tests (10) | movement rules, solver optimality (brute force to depth 5), unsolvable proof, every campaign level solves at its par, share links, deterministic daily, reproducible bots | `npm test` |
 | Bot playtests | random, greedy and merge-two-at-a-time bots play every level 60 times; difficulty model; level ordering | `node tools/build_pack.mjs v3` |
-| AI first-timer | Claude Haiku plays every level from the rules text and a text board (`tools/play_cli.mjs`), at most 12 tries per level | `tools/ai_playtest.sh`, then `python3 tools/ai_summary.py` |
+| AI first-timer | Claude Haiku 5.5 (`claude-haiku-5-5`) plays every level from the rules text and a text board (`tools/play_cli.mjs`), at most 12 tries per level | `tools/ai_playtest.sh`, then `python3 tools/ai_summary.py` |
 | End-to-end (Chromium, desktop + phone) | solve level 1 by keyboard for 3 stars, share line, merge counter, undo, follow hints to par, all 26 levels solve through the UI, editor verdicts, share link, daily, Lab, no console errors, no horizontal overflow on phone | `python e2e/smoke.py http://127.0.0.1:8941/` |
 
 Four level packs are kept in `tools/packs/`:

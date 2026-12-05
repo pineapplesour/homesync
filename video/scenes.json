@@ -45,6 +45,6 @@
  },
  {
   "id": "close",
-  "say": "Homesync runs entirely in the browser, with no account. Ten unit tests and a browser test check every level end to end. The link to play it is below."
+  "say": "Homesync runs entirely in the browser, with no account. Ten unit tests check the rules, and a browser test replays the solver's answer through the real game on every level. The link to play it is below."
  }
 ]

@@ -1,0 +1,1 @@
+{"name":"homesync","private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs","levels":"node tools/gen.mjs 3000 tools/out/candidates.json && node tools/gen.mjs 3000 tools/out/candidates-tilt.json tilt && node tools/build_pack.mjs v2"}}

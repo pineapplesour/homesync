@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Homesync - one set of moves for every possible you</title>
+<meta name="description" content="A puzzle game about uncertainty. You could be on any lit tile. Every command moves every possible you. Find one sequence that brings them all home.">
+<meta property="og:title" content="Homesync">
+<meta property="og:description" content="You could be on any lit tile. Find one set of moves that brings every possible you home.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182f6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#/"><span class="dot"></span>Homesync</a>
+  <nav>
+    <a href="#/" data-nav="levels">Levels</a>
+    <a href="#/daily" data-nav="daily">Daily</a>
+    <a href="#/make" data-nav="make">Make</a>
+    <a href="#/lab" data-nav="lab">Lab</a>
+  </nav>
+</header>
+
+<main id="view"></main>
+
+<template id="tpl-levels">
+  <section class="hero">
+    <h1>Every possible you,<br>one way home.</h1>
+    <p class="lead">Your robot's GPS just died. All you know is that you are on one of the <b>lit tiles</b>. Every command you send moves <b>every possible you</b> the same way. Walls stop some of them and not others, so possibilities merge. Find one sequence of moves that ends with all of them on <b>home</b>.</p>
+    <div class="hero-cta">
+      <a class="btn primary" id="cta-continue" href="#/play/steps-1">Start playing</a>
+      <a class="btn soft" href="#/daily">Today's puzzle</a>
+    </div>
+  </section>
+  <section id="chapters"></section>
+</template>
+
+<template id="tpl-play">
+  <section class="play">
+    <div class="play-head">
+      <a class="back" href="#/" aria-label="All levels">&#8592;</a>
+      <div class="titles">
+        <div class="eyebrow" id="p-chapter"></div>
+        <h2 id="p-name"></h2>
+      </div>
+      <div class="counters">
+        <div class="counter"><span class="k">possible yous</span><span class="v" id="p-count">0</span></div>
+        <div class="counter"><span class="k">moves</span><span class="v"><span id="p-moves">0</span><small id="p-par"></small></span></div>
+      </div>
+    </div>
+    <p class="hint-line" id="p-hint"></p>
+    <div class="board-wrap" id="board-wrap">
+      <canvas id="board" aria-label="Game board"></canvas>
+      <div class="toast" id="toast"></div>
+    </div>
+    <div class="trail" id="trail" aria-label="Moves so far"></div>
+    <div class="controls">
+      <div class="pad">
+        <button class="arrow up" data-dir="U" aria-label="Up">&#9650;</button>
+        <button class="arrow left" data-dir="L" aria-label="Left">&#9664;</button>
+        <button class="arrow down" data-dir="D" aria-label="Down">&#9660;</button>
+        <button class="arrow right" data-dir="R" aria-label="Right">&#9654;</button>
+      </div>
+      <div class="tools">
+        <button class="btn soft" id="b-undo">Undo <kbd>Z</kbd></button>
+        <button class="btn soft" id="b-reset">Restart <kbd>R</kbd></button>
+        <button class="btn soft" id="b-hint">Hint <kbd>H</kbd></button>
+        <button class="btn ghost" id="b-legend">How it works</button>
+      </div>
+    </div>
+    <div class="legend" id="legend" hidden>
+      <div class="lg"><i class="sw you"></i><span><b>Possible you.</b> One of these is really you. They never block each other; they are your uncertainty, not clones. The number is how many starting tiles have merged into it.</span></div>
+      <div class="lg"><i class="sw home"></i><span><b>Home.</b> You win when the only possible you left is standing here.</span></div>
+      <div class="lg"><i class="sw wall"></i><span><b>Wall.</b> Moving into a wall means you stay put, and that is how two possibilities catch up with each other.</span></div>
+      <div class="lg"><i class="sw ice"></i><span><b>Ice.</b> Keep sliding in the same direction until you leave the ice or hit a wall.</span></div>
+      <div class="lg"><i class="sw belt"></i><span><b>Belt.</b> After you land on it, it pushes you one tile in its direction.</span></div>
+      <div class="lg"><i class="sw tilt"></i><span><b>Tilt levels.</b> Every command slides everyone until they hit a wall, like tilting a tray of loose parts.</span></div>
+      <p class="keys">Keys: arrows or WASD to move, Z undo, R restart, H hint. On a phone, swipe on the board.</p>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-win">
+  <div class="sheet-bg" id="win">
+    <div class="sheet">
+      <div class="stars" id="w-stars"></div>
+      <h3 id="w-title"></h3>
+      <p id="w-text"></p>
+      <div class="w-compare" id="w-compare"></div>
+      <div class="sheet-cta">
+        <button class="btn soft" id="w-share">Copy result</button>
+        <button class="btn soft" id="w-again">Try for par</button>
+        <a class="btn primary" id="w-next" href="#/">Next level</a>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-make">
+  <section class="make">
+    <div class="make-head">
+      <div>
+        <h1>Make a level</h1>
+        <p class="lead small">Paint a board. The solver tells you instantly whether one sequence can bring everyone home, how short it can be, and how the bots fare. Share it as a link.</p>
+      </div>
+    </div>
+    <div class="make-grid">
+      <div class="make-left">
+        <div class="palette" id="palette"></div>
+        <div class="make-board"><canvas id="mboard" aria-label="Level editor board"></canvas></div>
+        <div class="make-opts">
+          <label>Width <input type="range" id="m-w" min="4" max="12" value="8"><span id="m-wv">8</span></label>
+          <label>Height <input type="range" id="m-h" min="4" max="12" value="7"><span id="m-hv">7</span></label>
+          <label class="chk"><input type="checkbox" id="m-tilt"> Tilt level (everyone slides to the wall)</label>
+          <div class="row">
+            <button class="btn soft" id="m-clear">Clear</button>
+            <button class="btn soft" id="m-random">Random</button>
+          </div>
+        </div>
+      </div>
+      <div class="make-right">
+        <div class="card" id="m-verdict"></div>
+        <div class="card" id="m-bots"></div>
+        <div class="row">
+          <button class="btn primary" id="m-play">Play it</button>
+          <button class="btn soft" id="m-share">Copy share link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-lab">
+  <section class="lab">
+    <h1>Lab: how this was tested</h1>
+    <p class="lead small">I could not watch hundreds of people play, so I built three cheap simulated players and an exact solver, and let them play every level before anyone else does. This page shows what they found in the first level pack and what I changed. The numbers are recomputed by <code>node tools/build_pack.mjs</code> in the repository.</p>
+    <div class="card">
+      <h3>The testers</h3>
+      <div class="testers">
+        <div><b>Solver</b><span>Breadth-first search over <i>sets</i> of tiles. Finds the shortest sequence (par) or proves there is none within budget.</span></div>
+        <div><b>Random</b><span>Mashes arrows. If it wins often, the level is not a puzzle.</span></div>
+        <div><b>Greedy</b><span>Each turn picks the move that leaves the fewest possibilities, then the least distance home. A "looks good right now" player.</span></div>
+        <div><b>Pairs</b><span>Merges two possibilities at a time with the shortest merging moves. Always finishes if it can, rarely optimally.</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Difficulty along the level list, first pack vs now</h3>
+      <div class="chart" id="lab-chart"></div>
+      <p class="note">Difficulty (0-100) mixes the optimal length, how often random and greedy players finish within 1.5x par (60 seeded runs each), and how far the pairs strategy is from optimal. It is a model of difficulty, not a measurement of people.</p>
+    </div>
+    <div class="card" id="lab-findings"></div>
+    <div class="card">
+      <h3>Run the testers yourself</h3>
+      <p class="note">Pick a level; the bots run in your browser right now.</p>
+      <div class="row"><select id="lab-level"></select><button class="btn primary" id="lab-run">Run 60 playtests</button></div>
+      <div id="lab-out"></div>
+    </div>
+    <div class="card">
+      <h3>Why this puzzle is real</h3>
+      <p>A sequence that brings every state of a machine to the same state is called a <b>synchronizing word</b> (or reset sequence). Factories use the same idea to orient parts without sensors: a fixed series of pushes or tilts turns a tray of parts in unknown poses into one known pose. In theory, the <b>&#268;ern&yacute; conjecture</b> says a synchronizing machine with n states always has a reset word of length at most (n-1)&sup2;. It was posed in the 1960s and is still open.</p>
+      <p class="note">Sources: J. &#268;ern&yacute; (1964), D. Eppstein, "Reset sequences for monotonic automata", SIAM J. Computing 19(3), 1990; M. V. Volkov, "Synchronizing automata and the &#268;ern&yacute; conjecture", LATA 2008.</p>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-daily">
+  <section class="daily">
+    <div class="eyebrow" id="d-date"></div>
+    <h1>Today's puzzle</h1>
+    <p class="lead small" id="d-lead">Everyone gets the same board today. It is generated from the date and checked by the solver before you see it.</p>
+    <div id="d-status" class="card">Generating today's board&hellip;</div>
+  </section>
+</template>
+
+<footer class="foot">
+  Homesync. Built solo for the Silicon Valley Buildathon 2026. <a href="https://github.com/pineapplesour/homesync">Source</a>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

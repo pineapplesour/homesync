@@ -1,0 +1,479 @@
+[
+{
+"id": "steps-1",
+"chapter": "steps",
+"chapterTitle": "First steps",
+"name": "Two of you",
+"mode": "step",
+"grid": [
+"#######",
+"#o...H#",
+"#o....#",
+"#######"
+],
+"hint": "You are on one of the two lit tiles. Press Up: the bottom one moves, the top one bumps the wall. Now they are one.",
+"par": 5,
+"difficulty": 21
+},
+{
+"id": "steps-2",
+"chapter": "steps",
+"chapterTitle": "First steps",
+"name": "Opposite ends",
+"mode": "step",
+"grid": [
+"#######",
+"#o...o#",
+"#H....#",
+"#######"
+],
+"hint": "A wall stops one possibility while the other keeps walking. Use that to catch up.",
+"par": 5,
+"difficulty": 26
+},
+{
+"id": "steps-3",
+"chapter": "steps",
+"chapterTitle": "First steps",
+"name": "Four corners",
+"mode": "step",
+"grid": [
+"#####",
+"#o.o#",
+"#.H.#",
+"#o.o#",
+"#####"
+],
+"hint": "Push everyone into one corner first, then walk home together.",
+"par": 6,
+"difficulty": 12
+},
+{
+"id": "steps-4",
+"chapter": "steps",
+"chapterTitle": "First steps",
+"name": "Fog",
+"mode": "step",
+"grid": [
+"######",
+"#oooo#",
+"#oooo#",
+"#oooo#",
+"#ooHo#",
+"######"
+],
+"hint": "You could be anywhere. Corners are where uncertainty goes to die.",
+"par": 7,
+"difficulty": 30
+},
+{
+"id": "steps-5",
+"chapter": "steps",
+"chapterTitle": "First steps",
+"name": "",
+"mode": "step",
+"grid": [
+"#######",
+"#o#...#",
+"#H..o.#",
+"#...o.#",
+"#.....#",
+"#######"
+],
+"hint": "",
+"par": 6,
+"difficulty": 25
+},
+{
+"id": "steps-6",
+"chapter": "steps",
+"chapterTitle": "First steps",
+"name": "",
+"mode": "step",
+"grid": [
+"#########",
+"#.o....o#",
+"##..#...#",
+"#..o#...#",
+"#.o....##",
+"#.#.#..H#",
+"#########"
+],
+"hint": "",
+"par": 11,
+"difficulty": 40
+},
+{
+"id": "walls-1",
+"chapter": "walls",
+"chapterTitle": "Walls are friends",
+"name": "",
+"mode": "step",
+"grid": [
+"########",
+"#......#",
+"#...o..#",
+"#.o.#..#",
+"#oo....#",
+"#H.#...#",
+"########"
+],
+"hint": "",
+"par": 6,
+"difficulty": 30
+},
+{
+"id": "walls-2",
+"chapter": "walls",
+"chapterTitle": "Walls are friends",
+"name": "",
+"mode": "step",
+"grid": [
+"#########",
+"#..o.o.o#",
+"#.......#",
+"#..o....#",
+"#.....o.#",
+"#......H#",
+"#..o..#.#",
+"#########"
+],
+"hint": "",
+"par": 10,
+"difficulty": 38
+},
+{
+"id": "walls-3",
+"chapter": "walls",
+"chapterTitle": "Walls are friends",
+"name": "",
+"mode": "step",
+"grid": [
+"#######",
+"##oooo#",
+"#ooooo#",
+"#Ho#oo#",
+"#ooooo#",
+"##oooo#",
+"##o#oo#",
+"#######"
+],
+"hint": "",
+"par": 11,
+"difficulty": 39
+},
+{
+"id": "walls-4",
+"chapter": "walls",
+"chapterTitle": "Walls are friends",
+"name": "",
+"mode": "step",
+"grid": [
+"########",
+"#.o.o.o#",
+"#oo...##",
+"#......#",
+"#.#.o.H#",
+"########"
+],
+"hint": "",
+"par": 9,
+"difficulty": 53
+},
+{
+"id": "walls-5",
+"chapter": "walls",
+"chapterTitle": "Walls are friends",
+"name": "",
+"mode": "step",
+"grid": [
+"########",
+"#...o..#",
+"#..o#..#",
+"#.H...##",
+"#.#...o#",
+"#....o.#",
+"########"
+],
+"hint": "",
+"par": 10,
+"difficulty": 57
+},
+{
+"id": "ice-1",
+"chapter": "ice",
+"chapterTitle": "Ice",
+"name": "Slippery",
+"mode": "step",
+"grid": [
+"#######",
+"#o~~~H#",
+"#o....#",
+"#######"
+],
+"hint": "On ice you keep sliding until something stops you.",
+"par": 2,
+"difficulty": 3
+},
+{
+"id": "ice-2",
+"chapter": "ice",
+"chapterTitle": "Ice",
+"name": "",
+"mode": "step",
+"grid": [
+"########",
+"###..###",
+"##~.##H#",
+"##~o#..#",
+"###~.oo#",
+"########"
+],
+"hint": "",
+"par": 6,
+"difficulty": 32
+},
+{
+"id": "ice-3",
+"chapter": "ice",
+"chapterTitle": "Ice",
+"name": "",
+"mode": "step",
+"grid": [
+"#######",
+"#o~~.~#",
+"#.o#..#",
+"#~.o#.#",
+"#.~#o.#",
+"#.Ho~##",
+"#######"
+],
+"hint": "",
+"par": 7,
+"difficulty": 38
+},
+{
+"id": "ice-4",
+"chapter": "ice",
+"chapterTitle": "Ice",
+"name": "",
+"mode": "step",
+"grid": [
+"#######",
+"##o.~~#",
+"#.#o.##",
+"#o.Hoo#",
+"#o~~.~#",
+"#######"
+],
+"hint": "",
+"par": 8,
+"difficulty": 46
+},
+{
+"id": "ice-5",
+"chapter": "ice",
+"chapterTitle": "Ice",
+"name": "",
+"mode": "step",
+"grid": [
+"#######",
+"#.#o#.#",
+"#~...~#",
+"#..#~##",
+"#.Ho.~#",
+"#.o.~.#",
+"#..~..#",
+"#######"
+],
+"hint": "",
+"par": 8,
+"difficulty": 60
+},
+{
+"id": "belts-1",
+"chapter": "belts",
+"chapterTitle": "Conveyors",
+"name": "Belt",
+"mode": "step",
+"grid": [
+"########",
+"#o.>>.H#",
+"#......#",
+"#o.....#",
+"########"
+],
+"hint": "A belt pushes you one tile in its direction after you land on it.",
+"par": 5,
+"difficulty": 14
+},
+{
+"id": "belts-2",
+"chapter": "belts",
+"chapterTitle": "Conveyors",
+"name": "",
+"mode": "step",
+"grid": [
+"########",
+"#..#o.o#",
+"#..##.>#",
+"#^....H#",
+"#>.o.<##",
+"########"
+],
+"hint": "",
+"par": 6,
+"difficulty": 34
+},
+{
+"id": "belts-3",
+"chapter": "belts",
+"chapterTitle": "Conveyors",
+"name": "",
+"mode": "step",
+"grid": [
+"#########",
+"#H^ooooo#",
+"###^oooo#",
+"##oooooo#",
+"#^oooooo#",
+"#########"
+],
+"hint": "",
+"par": 9,
+"difficulty": 39
+},
+{
+"id": "belts-4",
+"chapter": "belts",
+"chapterTitle": "Conveyors",
+"name": "",
+"mode": "step",
+"grid": [
+"#########",
+"#H.#.oo.#",
+"#...#...#",
+"#.o...#.#",
+"#......##",
+"#<.#....#",
+"#^.>#.###",
+"#########"
+],
+"hint": "",
+"par": 11,
+"difficulty": 50
+},
+{
+"id": "belts-5",
+"chapter": "belts",
+"chapterTitle": "Conveyors",
+"name": "",
+"mode": "step",
+"grid": [
+"#######",
+"#o.#.o#",
+"#...o##",
+"#o#<..#",
+"#o#.#.#",
+"##o.H##",
+"##.#.##",
+"#######"
+],
+"hint": "",
+"par": 13,
+"difficulty": 63
+},
+{
+"id": "tilt-1",
+"chapter": "tilt",
+"chapterTitle": "Tilt the tray",
+"name": "Tray",
+"mode": "tilt",
+"grid": [
+"######",
+"#o..o#",
+"#....#",
+"#o..H#",
+"######"
+],
+"hint": "Tilt levels: every command slides everyone until they hit a wall, like tilting a tray of parts.",
+"par": 2,
+"difficulty": 8
+},
+{
+"id": "tilt-2",
+"chapter": "tilt",
+"chapterTitle": "Tilt the tray",
+"name": "",
+"mode": "tilt",
+"grid": [
+"#########",
+"##......#",
+"#...#.#.#",
+"#...o#o.#",
+"#o.#....#",
+"#..#H#.##",
+"#########"
+],
+"hint": "",
+"par": 6,
+"difficulty": 35
+},
+{
+"id": "tilt-3",
+"chapter": "tilt",
+"chapterTitle": "Tilt the tray",
+"name": "",
+"mode": "tilt",
+"grid": [
+"#########",
+"#o......#",
+"#o.....o#",
+"#....#.o#",
+"##H.o#..#",
+"#########"
+],
+"hint": "",
+"par": 6,
+"difficulty": 43
+},
+{
+"id": "tilt-4",
+"chapter": "tilt",
+"chapterTitle": "Tilt the tray",
+"name": "",
+"mode": "tilt",
+"grid": [
+"######",
+"##..o#",
+"#.o#.#",
+"#o..o#",
+"#o...#",
+"#...##",
+"#.#H.#",
+"######"
+],
+"hint": "",
+"par": 6,
+"difficulty": 51
+},
+{
+"id": "tilt-5",
+"chapter": "tilt",
+"chapterTitle": "Tilt the tray",
+"name": "",
+"mode": "tilt",
+"grid": [
+"########",
+"#ooo#Ho#",
+"#oo#oo##",
+"#oooo#o#",
+"#oooo#o#",
+"##ooooo#",
+"########"
+],
+"hint": "",
+"par": 12,
+"difficulty": 66
+}
+]

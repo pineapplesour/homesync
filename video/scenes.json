@@ -1,0 +1,13 @@
+[
+ {"id":"title","say":"Your robot's GPS just died. All it knows is that it is on one of these lit tiles. This is Homesync: a puzzle about acting when you don't know where you are."},
+ {"id":"merge","say":"Every arrow moves every possible you the same way. Press up: the top one bumps the wall, the bottom one moves, and two possibilities become one. Now walk home."},
+ {"id":"fog","say":"Here you could be on any of fifteen tiles. Walls are your friend: push everyone into a corner, and fifteen possibilities collapse into one known position."},
+ {"id":"mechanics","say":"Later chapters add ice, where you keep sliding, conveyor belts, and tilt levels, where everyone slides to the wall like loose parts on a tray. Factories orient real parts this way, without sensors."},
+ {"id":"hint","say":"Stuck? The hint button runs an exact solver on the set of tiles you could be on right now, and shows the next optimal move. Following hints alone finishes in par."},
+ {"id":"lab","say":"How I tested it. I can't watch hundreds of people play, so three simulated players, random, greedy, and merge two at a time, played every level sixty times."},
+ {"id":"lab2","say":"The first test surprised me. My hand-made level two was harder than the levels after it, and levels with the same optimal length ranged from easy to hard. So I redesigned level two and reordered every chapter by measured difficulty. The grey line was the first pack, the blue line is now."},
+ {"id":"make","say":"You can make your own levels. Here are two possibilities in separate corridors. The solver proves no single sequence works, and marks the pair that can never meet."},
+ {"id":"make2","say":"Open a gap in the wall, and it is solvable. The solver gives the shortest answer, the bots rate the difficulty, and you can share the level as a link."},
+ {"id":"daily","say":"There is also a daily puzzle, generated from the date and checked by the solver before anyone sees it."},
+ {"id":"close","say":"Homesync runs entirely in the browser, with no account. Ten unit tests and a browser test check every level end to end. The link to play it is below."}
+]

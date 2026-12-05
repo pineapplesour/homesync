@@ -79,6 +79,7 @@ with sync_playwright() as p:
         check(stars == 3, f"[{tag}] par solve gives 3 stars ({stars})")
         line = pg.inner_text("#w-line")
         check(line == "🟦⬜⬜⬜⬜🏠", f"[{tag}] share line marks the merging move ({line})")
+        time.sleep(0.8)  # let the result sheet finish fading in
         pg.screenshot(path=f"{SHOTS}/{tag}-03-win.png")
         pg.click("#w-next")
         pg.wait_for_function("() => location.hash === '#/play/steps-2'")

@@ -183,10 +183,12 @@ select { height: 48px; border-radius: 14px; border: 0; background: var(--g100); 
   .counter .k { font-size: 10px; }
   .titles h2 { font-size: 18px; }
   .board-wrap { padding: 8px; border-radius: 18px; }
-  .controls { flex-direction: column-reverse; align-items: stretch; gap: 12px; }
-  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .tools .btn { padding: 0 8px; } .tools #b-legend { grid-column: 1 / -1; height: 36px; }
-  .pad { margin: 0 auto; }
+  .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tools { display: contents; }
+  .tools .btn { padding: 0 8px; grid-row: 1; }
+  .pad { grid-row: 2; grid-column: 1 / -1; margin: 4px auto 0; }
+  .tools #b-legend { grid-row: 3; grid-column: 1 / -1; height: 36px; }
+  .trail { min-height: 0; margin: 8px 2px; }
   .pad { grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 56px); }
   .bar { grid-template-columns: 90px 1fr 50px; }
 }

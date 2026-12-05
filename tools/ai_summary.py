@@ -9,10 +9,22 @@ def summarise(run):
   rows = []
   for lv in levels:
     path = os.path.join(HERE, run, lv["id"] + ".jsonl")
-    if not os.path.exists(path): continue
+    md = os.path.join(HERE, run, "transcripts", lv["id"] + ".md")
     tries = [x for x in log if x["id"] == lv["id"] and x["moves"]]
     win = next((x for x in tries if x["won"]), None)
     says, result = [], ""
+    if not os.path.exists(path):
+      # the raw session logs are not committed (they hold local session metadata); the cleaned transcript has the same text
+      if not os.path.exists(md): continue
+      text = open(md).read()
+      notes = [b.strip() for b in re.findall(r"\*\*Model:\*\* (.*?)(?=\n```|\n\*\*Model|\Z)", text, re.S)]
+      result = (re.findall(r"RESULT:[^\n]*", text) or [""])[-1]
+      notes = [re.sub(r"\n*RESULT:[^\n]*", "", n).strip() for n in notes]
+      says = [n for n in notes if n and not n.startswith("RESULT:")]
+      m = re.search(r"confusing or fun:\s*(.+)", result)
+      rows.append({"id": lv["id"], "name": lv.get("name", ""), "par": lv["par"], "difficulty": lv["difficulty"], "tries": len(tries),
+                   "solved": bool(win), "moves": len(win["moves"]) if win else None, "say": m.group(1).strip() if m else "", "comments": says})
+      continue
     for line in open(path):
         try: o = json.loads(line)
         except Exception: continue

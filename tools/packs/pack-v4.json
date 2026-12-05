@@ -1,0 +1,980 @@
+[
+ {
+  "id": "steps-1",
+  "chapter": "steps",
+  "chapterTitle": "First steps",
+  "name": "Two of you",
+  "mode": "step",
+  "grid": [
+   "#######",
+   "#o...H#",
+   "#o....#",
+   "#######"
+  ],
+  "seed": null,
+  "hint": "You are on one of the two lit tiles. Press Up: the bottom one moves, the top one bumps the wall. Now they are one.",
+  "report": {
+   "id": "steps-1",
+   "par": 5,
+   "solution": "URRRR",
+   "nodes": 14,
+   "starts": 2,
+   "limit": 30,
+   "random": {
+    "rate": 0.38333333333333336,
+    "median": 15
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 5
+   },
+   "pairs": 5,
+   "pairsOverPar": 1,
+   "difficulty": 21
+  }
+ },
+ {
+  "id": "steps-2",
+  "chapter": "steps",
+  "chapterTitle": "First steps",
+  "name": "Four corners",
+  "mode": "step",
+  "grid": [
+   "#####",
+   "#o.o#",
+   "#.H.#",
+   "#o.o#",
+   "#####"
+  ],
+  "seed": null,
+  "hint": "Push everyone into one corner first, then walk home together.",
+  "report": {
+   "id": "steps-2",
+   "par": 6,
+   "solution": "UURRDL",
+   "nodes": 36,
+   "starts": 4,
+   "limit": 30,
+   "random": {
+    "rate": 0.8,
+    "median": 16
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 6
+   },
+   "pairs": 6,
+   "pairsOverPar": 1,
+   "difficulty": 12
+  }
+ },
+ {
+  "id": "steps-3",
+  "chapter": "steps",
+  "chapterTitle": "First steps",
+  "name": "Opposite ends",
+  "mode": "step",
+  "grid": [
+   "#######",
+   "#o...o#",
+   "#.#.#.#",
+   "#..H..#",
+   "#######"
+  ],
+  "seed": null,
+  "hint": "A wall stops one possibility while the other keeps walking. Use the walls to let one catch up.",
+  "report": {
+   "id": "steps-3",
+   "par": 7,
+   "solution": "RDRDLLD",
+   "nodes": 86,
+   "starts": 2,
+   "limit": 30,
+   "random": {
+    "rate": 0.15,
+    "median": 20
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 10
+   },
+   "pairs": 8,
+   "pairsOverPar": 1.14,
+   "difficulty": 31
+  }
+ },
+ {
+  "id": "steps-4",
+  "chapter": "steps",
+  "chapterTitle": "First steps",
+  "name": "Fog",
+  "mode": "step",
+  "grid": [
+   "######",
+   "#oooo#",
+   "#oooo#",
+   "#oooo#",
+   "#ooHo#",
+   "######"
+  ],
+  "seed": null,
+  "hint": "You could be anywhere. Corners are where uncertainty goes to die.",
+  "report": {
+   "id": "steps-4",
+   "par": 7,
+   "solution": "RRRDDDL",
+   "nodes": 110,
+   "starts": 15,
+   "limit": 30,
+   "random": {
+    "rate": 0.35,
+    "median": 19
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 8
+   },
+   "pairs": 11,
+   "pairsOverPar": 1.57,
+   "difficulty": 30
+  }
+ },
+ {
+  "id": "steps-5",
+  "chapter": "steps",
+  "chapterTitle": "First steps",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "######",
+   "##.###",
+   "#..o.#",
+   "#....#",
+   "#.o#.#",
+   "#.#..#",
+   "#Ho#.#",
+   "######"
+  ],
+  "seed": 2810,
+  "hint": "",
+  "report": {
+   "id": "steps-5",
+   "par": 6,
+   "solution": "DLDLDD",
+   "nodes": 230,
+   "starts": 3,
+   "limit": 30,
+   "random": {
+    "rate": 0.11666666666666667,
+    "median": 15
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 6
+   },
+   "pairs": 6,
+   "pairsOverPar": 1,
+   "difficulty": 29
+  }
+ },
+ {
+  "id": "steps-6",
+  "chapter": "steps",
+  "chapterTitle": "First steps",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "#########",
+   "#.o....o#",
+   "##..#...#",
+   "#..o#...#",
+   "#.o....##",
+   "#.#.#..H#",
+   "#########"
+  ],
+  "seed": 2938,
+  "hint": "You don't have to gather everyone first and then walk home. Merging on the way home is shorter.",
+  "report": {
+   "id": "steps-6",
+   "par": 11,
+   "solution": "RLDDDRRRRDR",
+   "nodes": 9850,
+   "starts": 4,
+   "limit": 44,
+   "random": {
+    "rate": 0.03333333333333333,
+    "median": 33
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 16
+   },
+   "pairs": 14,
+   "pairsOverPar": 1.27,
+   "difficulty": 40
+  }
+ },
+ {
+  "id": "walls-1",
+  "chapter": "walls",
+  "chapterTitle": "Walls are friends",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "#######",
+   "#.....#",
+   "##..#.#",
+   "#.o...#",
+   "#..o..#",
+   "#.##..#",
+   "#o.H..#",
+   "#######"
+  ],
+  "seed": 265,
+  "hint": "",
+  "report": {
+   "id": "walls-1",
+   "par": 7,
+   "solution": "DLLDDRR",
+   "nodes": 916,
+   "starts": 3,
+   "limit": 30,
+   "random": {
+    "rate": 0.08333333333333333,
+    "median": 20
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 10
+   },
+   "pairs": 7,
+   "pairsOverPar": 1,
+   "difficulty": 31
+  }
+ },
+ {
+  "id": "walls-2",
+  "chapter": "walls",
+  "chapterTitle": "Walls are friends",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "######",
+   "#Ho..#",
+   "#..#.#",
+   "#oo#.#",
+   "#...##",
+   "#.#.o#",
+   "######"
+  ],
+  "seed": 1387,
+  "hint": "",
+  "report": {
+   "id": "walls-2",
+   "par": 7,
+   "solution": "LULUUUL",
+   "nodes": 390,
+   "starts": 4,
+   "limit": 30,
+   "random": {
+    "rate": 0.08333333333333333,
+    "median": 23
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 8
+   },
+   "pairs": 12,
+   "pairsOverPar": 1.71,
+   "difficulty": 38
+  }
+ },
+ {
+  "id": "walls-3",
+  "chapter": "walls",
+  "chapterTitle": "Walls are friends",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "######",
+   "#...o#",
+   "#o#..#",
+   "#o#.o#",
+   "#..#H#",
+   "#.#..#",
+   "##...#",
+   "######"
+  ],
+  "seed": 1639,
+  "hint": "",
+  "report": {
+   "id": "walls-3",
+   "par": 8,
+   "solution": "UURRRDDD",
+   "nodes": 542,
+   "starts": 4,
+   "limit": 32,
+   "random": {
+    "rate": 0.08333333333333333,
+    "median": 30
+   },
+   "greedy": {
+    "rate": 0.75,
+    "good": 0.48333333333333334,
+    "median": 8
+   },
+   "pairs": 8,
+   "pairsOverPar": 1,
+   "difficulty": 45
+  }
+ },
+ {
+  "id": "walls-4",
+  "chapter": "walls",
+  "chapterTitle": "Walls are friends",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "########",
+   "#..H#..#",
+   "#.o....#",
+   "#....oo#",
+   "#...o..#",
+   "########"
+  ],
+  "seed": 1466,
+  "hint": "",
+  "report": {
+   "id": "walls-4",
+   "par": 8,
+   "solution": "ULLULURR",
+   "nodes": 587,
+   "starts": 4,
+   "limit": 32,
+   "random": {
+    "rate": 0.13333333333333333,
+    "median": 29
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 0.6,
+    "median": 11
+   },
+   "pairs": 12,
+   "pairsOverPar": 1.5,
+   "difficulty": 46
+  }
+ },
+ {
+  "id": "walls-5",
+  "chapter": "walls",
+  "chapterTitle": "Walls are friends",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "#########",
+   "#o#.#...#",
+   "#...#Hoo#",
+   "#....o#.#",
+   "#......o#",
+   "####.#..#",
+   "#########"
+  ],
+  "seed": 1811,
+  "hint": "",
+  "report": {
+   "id": "walls-5",
+   "par": 11,
+   "solution": "UULDLDRRRRU",
+   "nodes": 12341,
+   "starts": 5,
+   "limit": 44,
+   "random": {
+    "rate": 0.05,
+    "median": 38
+   },
+   "greedy": {
+    "rate": 0.9833333333333333,
+    "good": 0.3,
+    "median": 21
+   },
+   "pairs": 15,
+   "pairsOverPar": 1.36,
+   "difficulty": 58
+  }
+ },
+ {
+  "id": "belts-1",
+  "chapter": "belts",
+  "chapterTitle": "Conveyors",
+  "name": "Belt",
+  "mode": "step",
+  "grid": [
+   "########",
+   "#o.>>.H#",
+   "#......#",
+   "#o.....#",
+   "########"
+  ],
+  "seed": null,
+  "hint": "A belt pushes you one tile in its direction after you land on it.",
+  "report": {
+   "id": "belts-1",
+   "par": 5,
+   "solution": "UURRR",
+   "nodes": 31,
+   "starts": 2,
+   "limit": 30,
+   "random": {
+    "rate": 0.6666666666666666,
+    "median": 16
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 5
+   },
+   "pairs": 5,
+   "pairsOverPar": 1,
+   "difficulty": 14
+  }
+ },
+ {
+  "id": "belts-2",
+  "chapter": "belts",
+  "chapterTitle": "Conveyors",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "#########",
+   "#^.o.o.##",
+   "#..o<.o.#",
+   "#..o#...#",
+   "#.>....v#",
+   "##.##..H#",
+   "#########"
+  ],
+  "seed": 1782,
+  "hint": "",
+  "report": {
+   "id": "belts-2",
+   "par": 7,
+   "solution": "DDDRRRR",
+   "nodes": 1362,
+   "starts": 5,
+   "limit": 30,
+   "random": {
+    "rate": 0.1,
+    "median": 21
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 9
+   },
+   "pairs": 9,
+   "pairsOverPar": 1.29,
+   "difficulty": 34
+  }
+ },
+ {
+  "id": "belts-3",
+  "chapter": "belts",
+  "chapterTitle": "Conveyors",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "#######",
+   "#o#.ov#",
+   "#H.#oo#",
+   "##...##",
+   "#.o.o.#",
+   "#######"
+  ],
+  "seed": 556,
+  "hint": "",
+  "report": {
+   "id": "belts-3",
+   "par": 10,
+   "solution": "UURLDLLULD",
+   "nodes": 1082,
+   "starts": 6,
+   "limit": 40,
+   "random": {
+    "rate": 0.016666666666666666,
+    "median": 26
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 10
+   },
+   "pairs": 18,
+   "pairsOverPar": 1.8,
+   "difficulty": 44
+  }
+ },
+ {
+  "id": "belts-4",
+  "chapter": "belts",
+  "chapterTitle": "Conveyors",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "#######",
+   "#..o..#",
+   "#o..^>#",
+   "##....#",
+   "##.#.##",
+   "##oH.o#",
+   "#o...##",
+   "#######"
+  ],
+  "seed": 2764,
+  "hint": "",
+  "report": {
+   "id": "belts-4",
+   "par": 11,
+   "solution": "DLDRRDRDDLU",
+   "nodes": 11405,
+   "starts": 5,
+   "limit": 44,
+   "random": {
+    "rate": 0,
+    "median": null
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 0.6,
+    "median": 17
+   },
+   "pairs": 13,
+   "pairsOverPar": 1.18,
+   "difficulty": 50
+  }
+ },
+ {
+  "id": "belts-5",
+  "chapter": "belts",
+  "chapterTitle": "Conveyors",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "#######",
+   "#o.#.o#",
+   "#...o##",
+   "#o#<..#",
+   "#o#.#.#",
+   "##o.H##",
+   "##.#.##",
+   "#######"
+  ],
+  "seed": 2196,
+  "hint": "",
+  "report": {
+   "id": "belts-5",
+   "par": 13,
+   "solution": "RUUULDRRDLDDR",
+   "nodes": 7180,
+   "starts": 6,
+   "limit": 52,
+   "random": {
+    "rate": 0,
+    "median": null
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 0.43333333333333335,
+    "median": 22
+   },
+   "pairs": 24,
+   "pairsOverPar": 1.85,
+   "difficulty": 63
+  }
+ },
+ {
+  "id": "tilt-1",
+  "chapter": "tilt",
+  "chapterTitle": "Tilt the tray",
+  "name": "Tray",
+  "mode": "tilt",
+  "grid": [
+   "######",
+   "#o..o#",
+   "#....#",
+   "#o..H#",
+   "######"
+  ],
+  "seed": null,
+  "hint": "Tilt levels: every command slides everyone until they hit a wall, like tilting a tray of parts.",
+  "report": {
+   "id": "tilt-1",
+   "par": 2,
+   "solution": "RD",
+   "nodes": 8,
+   "starts": 3,
+   "limit": 30,
+   "random": {
+    "rate": 0.9833333333333333,
+    "median": 7
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 2
+   },
+   "pairs": 3,
+   "pairsOverPar": 1.5,
+   "difficulty": 8
+  }
+ },
+ {
+  "id": "tilt-2",
+  "chapter": "tilt",
+  "chapterTitle": "Tilt the tray",
+  "name": "",
+  "mode": "tilt",
+  "grid": [
+   "#########",
+   "#.......#",
+   "#....#..#",
+   "#.#..#..#",
+   "##..o.o##",
+   "#H.##...#",
+   "####...o#",
+   "#########"
+  ],
+  "seed": 101136,
+  "hint": "",
+  "report": {
+   "id": "tilt-2",
+   "par": 9,
+   "solution": "RDRULULDL",
+   "nodes": 55,
+   "starts": 3,
+   "limit": 36,
+   "random": {
+    "rate": 0.03333333333333333,
+    "median": 34
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 0.9166666666666666,
+    "median": 11
+   },
+   "pairs": 9,
+   "pairsOverPar": 1,
+   "difficulty": 37
+  }
+ },
+ {
+  "id": "tilt-3",
+  "chapter": "tilt",
+  "chapterTitle": "Tilt the tray",
+  "name": "",
+  "mode": "tilt",
+  "grid": [
+   "#########",
+   "#o......#",
+   "#o.....o#",
+   "#....#.o#",
+   "##H.o#..#",
+   "#########"
+  ],
+  "seed": 100318,
+  "hint": "",
+  "report": {
+   "id": "tilt-3",
+   "par": 6,
+   "solution": "ULDRDL",
+   "nodes": 22,
+   "starts": 5,
+   "limit": 30,
+   "random": {
+    "rate": 0.11666666666666667,
+    "median": 22
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 0.5166666666666667,
+    "median": 9
+   },
+   "pairs": 7,
+   "pairsOverPar": 1.17,
+   "difficulty": 43
+  }
+ },
+ {
+  "id": "tilt-4",
+  "chapter": "tilt",
+  "chapterTitle": "Tilt the tray",
+  "name": "",
+  "mode": "tilt",
+  "grid": [
+   "#########",
+   "#.#...H##",
+   "#.##....#",
+   "#o..###.#",
+   "#..#..o.#",
+   "#...#..##",
+   "#..o...##",
+   "#########"
+  ],
+  "seed": 101137,
+  "hint": "",
+  "report": {
+   "id": "tilt-4",
+   "par": 8,
+   "solution": "DRURULUR",
+   "nodes": 62,
+   "starts": 3,
+   "limit": 32,
+   "random": {
+    "rate": 0.11666666666666667,
+    "median": 24
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 0.21666666666666667,
+    "median": 13
+   },
+   "pairs": 8,
+   "pairsOverPar": 1,
+   "difficulty": 51
+  }
+ },
+ {
+  "id": "tilt-5",
+  "chapter": "tilt",
+  "chapterTitle": "Tilt the tray",
+  "name": "",
+  "mode": "tilt",
+  "grid": [
+   "########",
+   "#ooo#Ho#",
+   "#oo#oo##",
+   "#oooo#o#",
+   "#oooo#o#",
+   "##ooooo#",
+   "########"
+  ],
+  "seed": 102415,
+  "hint": "",
+  "report": {
+   "id": "tilt-5",
+   "par": 12,
+   "solution": "DLURULDRURUL",
+   "nodes": 88,
+   "starts": 23,
+   "limit": 48,
+   "random": {
+    "rate": 0.1,
+    "median": 43
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 0,
+    "median": 23
+   },
+   "pairs": 17,
+   "pairsOverPar": 1.42,
+   "difficulty": 66
+  }
+ },
+ {
+  "id": "ice-1",
+  "chapter": "ice",
+  "chapterTitle": "Ice",
+  "name": "Slippery",
+  "mode": "step",
+  "grid": [
+   "#######",
+   "#o~~~H#",
+   "#o....#",
+   "#######"
+  ],
+  "seed": null,
+  "hint": "On ice you keep sliding until you reach a normal tile or a wall. One press can move two possibilities very different distances.",
+  "report": {
+   "id": "ice-1",
+   "par": 2,
+   "solution": "UR",
+   "nodes": 5,
+   "starts": 2,
+   "limit": 30,
+   "random": {
+    "rate": 0.9666666666666667,
+    "median": 10
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 2
+   },
+   "pairs": 2,
+   "pairsOverPar": 1,
+   "difficulty": 3
+  }
+ },
+ {
+  "id": "ice-2",
+  "chapter": "ice",
+  "chapterTitle": "Ice",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "######",
+   "#H~oo#",
+   "#o~o~#",
+   "#~o~o#",
+   "#oooo#",
+   "###oo#",
+   "#~ooo#",
+   "######"
+  ],
+  "seed": 1144,
+  "hint": "",
+  "report": {
+   "id": "ice-2",
+   "par": 7,
+   "solution": "RUUUULL",
+   "nodes": 1138,
+   "starts": 15,
+   "limit": 30,
+   "random": {
+    "rate": 0.11666666666666667,
+    "median": 17
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 9
+   },
+   "pairs": 8,
+   "pairsOverPar": 1.14,
+   "difficulty": 32
+  }
+ },
+ {
+  "id": "ice-3",
+  "chapter": "ice",
+  "chapterTitle": "Ice",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "#######",
+   "#o#ooo#",
+   "#ooooo#",
+   "#o~##o#",
+   "##oHoo#",
+   "#######"
+  ],
+  "seed": 776,
+  "hint": "",
+  "report": {
+   "id": "ice-3",
+   "par": 9,
+   "solution": "DRDDLLDLR",
+   "nodes": 1992,
+   "starts": 14,
+   "limit": 36,
+   "random": {
+    "rate": 0.06666666666666667,
+    "median": 26
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 12
+   },
+   "pairs": 15,
+   "pairsOverPar": 1.67,
+   "difficulty": 41
+  }
+ },
+ {
+  "id": "ice-4",
+  "chapter": "ice",
+  "chapterTitle": "Ice",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "######",
+   "#~~Ho#",
+   "##~oo#",
+   "#~oo##",
+   "#oo#o#",
+   "#~~oo#",
+   "#oooo#",
+   "######"
+  ],
+  "seed": 1573,
+  "hint": "",
+  "report": {
+   "id": "ice-4",
+   "par": 9,
+   "solution": "DLLURUULR",
+   "nodes": 1291,
+   "starts": 14,
+   "limit": 36,
+   "random": {
+    "rate": 0.11666666666666667,
+    "median": 27
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 1,
+    "median": 13
+   },
+   "pairs": 22,
+   "pairsOverPar": 2.44,
+   "difficulty": 47
+  }
+ },
+ {
+  "id": "ice-5",
+  "chapter": "ice",
+  "chapterTitle": "Ice",
+  "name": "",
+  "mode": "step",
+  "grid": [
+   "#########",
+   "#.#oo...#",
+   "#....#..#",
+   "#.....H.#",
+   "#~#....o#",
+   "#.o.o.#.#",
+   "#########"
+  ],
+  "seed": 1986,
+  "hint": "",
+  "report": {
+   "id": "ice-5",
+   "par": 10,
+   "solution": "DRRDRUURRL",
+   "nodes": 17476,
+   "starts": 5,
+   "limit": 40,
+   "random": {
+    "rate": 0.08333333333333333,
+    "median": 30
+   },
+   "greedy": {
+    "rate": 1,
+    "good": 0.23333333333333334,
+    "median": 17
+   },
+   "pairs": 16,
+   "pairsOverPar": 1.6,
+   "difficulty": 60
+  }
+ }
+]

@@ -130,9 +130,13 @@ with sync_playwright() as p:
         go("#/lab", 1200); pg.wait_for_timeout(3000); pg.evaluate("() => window.scrollTo({top: 260, behavior: 'smooth'})"); pg.wait_for_timeout(2500)
     scene("lab", [lab])
     def lab2():
-        pg.wait_for_timeout(5000); pg.evaluate("() => document.getElementById('lab-findings').scrollIntoView({behavior:'smooth', block:'start'})"); pg.wait_for_timeout(6000)
+        pg.evaluate("() => { const e = document.getElementById('lab-l2'); window.scrollTo({top: e.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth'}) }"); pg.wait_for_timeout(10500)
         pg.evaluate("() => window.scrollTo({top: 260, behavior: 'smooth'})")
     scene("lab2", [lab2])
+    def ai():
+        pg.evaluate("() => { const e = document.getElementById('lab-ai'); window.scrollTo({top: e.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth'}) }"); pg.wait_for_timeout(9000)
+        pg.evaluate("() => window.scrollBy({top: 260, behavior: 'smooth'})")
+    scene("ai", [ai])
     def make():
         pg.evaluate("() => localStorage.setItem('homesync.editor', JSON.stringify({grid:['########','#o....H#','########','#o.....#','########'], tilt:false}))")
         go("#/make", 2500)

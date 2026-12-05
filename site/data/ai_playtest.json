@@ -1,0 +1,280 @@
+{
+"model": "Claude Haiku 5.5",
+"date": "2026-12-05",
+"rule": "at most 12 tries per level, rules text only, board as text",
+"levels": [
+{
+"id": "steps-1",
+"name": "Two of you",
+"par": 5,
+"difficulty": 21,
+"tries": 1,
+"solved": true,
+"moves": 5
+},
+{
+"id": "steps-2",
+"name": "Four corners",
+"par": 6,
+"difficulty": 12,
+"tries": 1,
+"solved": true,
+"moves": 6
+},
+{
+"id": "steps-3",
+"name": "Opposite ends",
+"par": 7,
+"difficulty": 31,
+"tries": 1,
+"solved": true,
+"moves": 8
+},
+{
+"id": "steps-4",
+"name": "Fog",
+"par": 7,
+"difficulty": 30,
+"tries": 1,
+"solved": true,
+"moves": 7
+},
+{
+"id": "steps-5",
+"name": "",
+"par": 6,
+"difficulty": 29,
+"tries": 1,
+"solved": true,
+"moves": 6
+},
+{
+"id": "steps-6",
+"name": "",
+"par": 11,
+"difficulty": 40,
+"tries": 1,
+"solved": true,
+"moves": 16
+},
+{
+"id": "walls-1",
+"name": "",
+"par": 7,
+"difficulty": 31,
+"tries": 1,
+"solved": true,
+"moves": 7
+},
+{
+"id": "walls-2",
+"name": "",
+"par": 7,
+"difficulty": 38,
+"tries": 1,
+"solved": true,
+"moves": 8
+},
+{
+"id": "walls-3",
+"name": "",
+"par": 8,
+"difficulty": 45,
+"tries": 1,
+"solved": true,
+"moves": 8
+},
+{
+"id": "walls-4",
+"name": "",
+"par": 8,
+"difficulty": 46,
+"tries": 2,
+"solved": true,
+"moves": 10
+},
+{
+"id": "walls-5",
+"name": "",
+"par": 11,
+"difficulty": 58,
+"tries": 1,
+"solved": true,
+"moves": 12
+},
+{
+"id": "ice-1",
+"name": "Slippery",
+"par": 2,
+"difficulty": 3,
+"tries": 2,
+"solved": true,
+"moves": 4
+},
+{
+"id": "ice-2",
+"name": "",
+"par": 7,
+"difficulty": 32,
+"tries": 2,
+"solved": true,
+"moves": 16
+},
+{
+"id": "ice-3",
+"name": "",
+"par": 9,
+"difficulty": 41,
+"tries": 2,
+"solved": true,
+"moves": 14
+},
+{
+"id": "ice-4",
+"name": "",
+"par": 9,
+"difficulty": 47,
+"tries": 4,
+"solved": true,
+"moves": 19
+},
+{
+"id": "ice-5",
+"name": "",
+"par": 10,
+"difficulty": 60,
+"tries": 1,
+"solved": true,
+"moves": 13
+},
+{
+"id": "belts-1",
+"name": "Belt",
+"par": 5,
+"difficulty": 14,
+"tries": 1,
+"solved": true,
+"moves": 6
+},
+{
+"id": "belts-2",
+"name": "",
+"par": 7,
+"difficulty": 34,
+"tries": 2,
+"solved": true,
+"moves": 8
+},
+{
+"id": "belts-3",
+"name": "",
+"par": 10,
+"difficulty": 44,
+"tries": 1,
+"solved": true,
+"moves": 11
+},
+{
+"id": "belts-4",
+"name": "",
+"par": 11,
+"difficulty": 50,
+"tries": 2,
+"solved": true,
+"moves": 12
+},
+{
+"id": "belts-5",
+"name": "",
+"par": 13,
+"difficulty": 63,
+"tries": 1,
+"solved": true,
+"moves": 18
+},
+{
+"id": "tilt-1",
+"name": "Tray",
+"par": 2,
+"difficulty": 8,
+"tries": 1,
+"solved": true,
+"moves": 2
+},
+{
+"id": "tilt-2",
+"name": "",
+"par": 9,
+"difficulty": 37,
+"tries": 1,
+"solved": true,
+"moves": 9
+},
+{
+"id": "tilt-3",
+"name": "",
+"par": 6,
+"difficulty": 43,
+"tries": 1,
+"solved": true,
+"moves": 6
+},
+{
+"id": "tilt-4",
+"name": "",
+"par": 8,
+"difficulty": 51,
+"tries": 1,
+"solved": true,
+"moves": 8
+},
+{
+"id": "tilt-5",
+"name": "",
+"par": 12,
+"difficulty": 66,
+"tries": 1,
+"solved": true,
+"moves": 12
+}
+],
+"chapters": [
+{
+"chapter": "steps",
+"levels": 6,
+"atPar": 4,
+"movesOverPar": 1.1,
+"botDifficulty": 27
+},
+{
+"chapter": "walls",
+"levels": 5,
+"atPar": 2,
+"movesOverPar": 1.1,
+"botDifficulty": 44
+},
+{
+"chapter": "ice",
+"levels": 5,
+"atPar": 0,
+"movesOverPar": 1.85,
+"botDifficulty": 37
+},
+{
+"chapter": "belts",
+"levels": 5,
+"atPar": 0,
+"movesOverPar": 1.18,
+"botDifficulty": 41
+},
+{
+"chapter": "tilt",
+"levels": 5,
+"atPar": 5,
+"movesOverPar": 1.0,
+"botDifficulty": 41
+}
+],
+"spearman_difficulty_vs_overpar": 0.14,
+"spearman_par_vs_overpar": 0.22
+}

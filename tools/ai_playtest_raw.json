@@ -1,0 +1,293 @@
+{
+ "model": "claude-haiku-5-5",
+ "levels": [
+  {
+   "id": "steps-1",
+   "name": "Two of you",
+   "par": 5,
+   "difficulty": 21,
+   "tries": 1,
+   "solved": true,
+   "moves": 5,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "steps-2",
+   "name": "Four corners",
+   "par": 6,
+   "difficulty": 12,
+   "tries": 1,
+   "solved": true,
+   "moves": 6,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "steps-3",
+   "name": "Opposite ends",
+   "par": 7,
+   "difficulty": 31,
+   "tries": 1,
+   "solved": true,
+   "moves": 8,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "steps-4",
+   "name": "Fog",
+   "par": 7,
+   "difficulty": 30,
+   "tries": 1,
+   "solved": true,
+   "moves": 7,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "steps-5",
+   "name": "",
+   "par": 6,
+   "difficulty": 29,
+   "tries": 1,
+   "solved": true,
+   "moves": 6,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "steps-6",
+   "name": "",
+   "par": 11,
+   "difficulty": 40,
+   "tries": 1,
+   "solved": true,
+   "moves": 16,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "walls-1",
+   "name": "",
+   "par": 7,
+   "difficulty": 31,
+   "tries": 1,
+   "solved": true,
+   "moves": 7,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "walls-2",
+   "name": "",
+   "par": 7,
+   "difficulty": 38,
+   "tries": 1,
+   "solved": true,
+   "moves": 8,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "walls-3",
+   "name": "",
+   "par": 8,
+   "difficulty": 45,
+   "tries": 1,
+   "solved": true,
+   "moves": 8,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "walls-4",
+   "name": "",
+   "par": 8,
+   "difficulty": 46,
+   "tries": 2,
+   "solved": true,
+   "moves": 10,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "walls-5",
+   "name": "",
+   "par": 11,
+   "difficulty": 58,
+   "tries": 1,
+   "solved": true,
+   "moves": 12,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "ice-1",
+   "name": "Slippery",
+   "par": 2,
+   "difficulty": 3,
+   "tries": 2,
+   "solved": true,
+   "moves": 4,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "ice-2",
+   "name": "",
+   "par": 7,
+   "difficulty": 32,
+   "tries": 2,
+   "solved": true,
+   "moves": 16,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "ice-3",
+   "name": "",
+   "par": 9,
+   "difficulty": 41,
+   "tries": 2,
+   "solved": true,
+   "moves": 14,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "ice-4",
+   "name": "",
+   "par": 9,
+   "difficulty": 47,
+   "tries": 4,
+   "solved": true,
+   "moves": 19,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "ice-5",
+   "name": "",
+   "par": 10,
+   "difficulty": 60,
+   "tries": 1,
+   "solved": true,
+   "moves": 13,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "belts-1",
+   "name": "Belt",
+   "par": 5,
+   "difficulty": 14,
+   "tries": 1,
+   "solved": true,
+   "moves": 6,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "belts-2",
+   "name": "",
+   "par": 7,
+   "difficulty": 34,
+   "tries": 2,
+   "solved": true,
+   "moves": 8,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "belts-3",
+   "name": "",
+   "par": 10,
+   "difficulty": 44,
+   "tries": 1,
+   "solved": true,
+   "moves": 11,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "belts-4",
+   "name": "",
+   "par": 11,
+   "difficulty": 50,
+   "tries": 2,
+   "solved": true,
+   "moves": 12,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "belts-5",
+   "name": "",
+   "par": 13,
+   "difficulty": 63,
+   "tries": 1,
+   "solved": true,
+   "moves": 18,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "tilt-1",
+   "name": "Tray",
+   "par": 2,
+   "difficulty": 8,
+   "tries": 1,
+   "solved": true,
+   "moves": 2,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "tilt-2",
+   "name": "",
+   "par": 9,
+   "difficulty": 37,
+   "tries": 1,
+   "solved": true,
+   "moves": 9,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "tilt-3",
+   "name": "",
+   "par": 6,
+   "difficulty": 43,
+   "tries": 1,
+   "solved": true,
+   "moves": 6,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "tilt-4",
+   "name": "",
+   "par": 8,
+   "difficulty": 51,
+   "tries": 1,
+   "solved": true,
+   "moves": 8,
+   "say": "",
+   "comments": []
+  },
+  {
+   "id": "tilt-5",
+   "name": "",
+   "par": 12,
+   "difficulty": 66,
+   "tries": 1,
+   "solved": true,
+   "moves": 12,
+   "say": "",
+   "comments": []
+  }
+ ],
+ "spearman_difficulty_vs_tries": 0.05,
+ "spearman_par_vs_tries": 0.04
+}

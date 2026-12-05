@@ -19,22 +19,6 @@
 "id": "steps-2",
 "chapter": "steps",
 "chapterTitle": "First steps",
-"name": "Opposite ends",
-"mode": "step",
-"grid": [
-"#######",
-"#o...o#",
-"#H....#",
-"#######"
-],
-"hint": "A wall stops one possibility while the other keeps walking. Use that to catch up.",
-"par": 5,
-"difficulty": 26
-},
-{
-"id": "steps-3",
-"chapter": "steps",
-"chapterTitle": "First steps",
 "name": "Four corners",
 "mode": "step",
 "grid": [
@@ -47,6 +31,23 @@
 "hint": "Push everyone into one corner first, then walk home together.",
 "par": 6,
 "difficulty": 12
+},
+{
+"id": "steps-3",
+"chapter": "steps",
+"chapterTitle": "First steps",
+"name": "Opposite ends",
+"mode": "step",
+"grid": [
+"#######",
+"#o...o#",
+"#.#.#.#",
+"#..H..#",
+"#######"
+],
+"hint": "A wall stops one possibility while the other keeps walking. Use the walls to let one catch up.",
+"par": 7,
+"difficulty": 31
 },
 {
 "id": "steps-4",
@@ -101,7 +102,7 @@
 "#.#.#..H#",
 "#########"
 ],
-"hint": "",
+"hint": "You don't have to gather everyone first and then walk home. Merging on the way home is shorter.",
 "par": 11,
 "difficulty": 40
 },
@@ -200,99 +201,6 @@
 "hint": "",
 "par": 11,
 "difficulty": 58
-},
-{
-"id": "ice-1",
-"chapter": "ice",
-"chapterTitle": "Ice",
-"name": "Slippery",
-"mode": "step",
-"grid": [
-"#######",
-"#o~~~H#",
-"#o....#",
-"#######"
-],
-"hint": "On ice you keep sliding until something stops you.",
-"par": 2,
-"difficulty": 3
-},
-{
-"id": "ice-2",
-"chapter": "ice",
-"chapterTitle": "Ice",
-"name": "",
-"mode": "step",
-"grid": [
-"######",
-"#H~oo#",
-"#o~o~#",
-"#~o~o#",
-"#oooo#",
-"###oo#",
-"#~ooo#",
-"######"
-],
-"hint": "",
-"par": 7,
-"difficulty": 32
-},
-{
-"id": "ice-3",
-"chapter": "ice",
-"chapterTitle": "Ice",
-"name": "",
-"mode": "step",
-"grid": [
-"#######",
-"#o#ooo#",
-"#ooooo#",
-"#o~##o#",
-"##oHoo#",
-"#######"
-],
-"hint": "",
-"par": 9,
-"difficulty": 41
-},
-{
-"id": "ice-4",
-"chapter": "ice",
-"chapterTitle": "Ice",
-"name": "",
-"mode": "step",
-"grid": [
-"######",
-"#~~Ho#",
-"##~oo#",
-"#~oo##",
-"#oo#o#",
-"#~~oo#",
-"#oooo#",
-"######"
-],
-"hint": "",
-"par": 9,
-"difficulty": 47
-},
-{
-"id": "ice-5",
-"chapter": "ice",
-"chapterTitle": "Ice",
-"name": "",
-"mode": "step",
-"grid": [
-"#########",
-"#.#oo...#",
-"#....#..#",
-"#.....H.#",
-"#~#....o#",
-"#.o.o.#.#",
-"#########"
-],
-"hint": "",
-"par": 10,
-"difficulty": 60
 },
 {
 "id": "belts-1",
@@ -481,5 +389,98 @@
 "hint": "",
 "par": 12,
 "difficulty": 66
+},
+{
+"id": "ice-1",
+"chapter": "ice",
+"chapterTitle": "Ice",
+"name": "Slippery",
+"mode": "step",
+"grid": [
+"#######",
+"#o~~~H#",
+"#o....#",
+"#######"
+],
+"hint": "On ice you keep sliding until you reach a normal tile or a wall. One press can move two possibilities very different distances.",
+"par": 2,
+"difficulty": 3
+},
+{
+"id": "ice-2",
+"chapter": "ice",
+"chapterTitle": "Ice",
+"name": "",
+"mode": "step",
+"grid": [
+"######",
+"#H~oo#",
+"#o~o~#",
+"#~o~o#",
+"#oooo#",
+"###oo#",
+"#~ooo#",
+"######"
+],
+"hint": "",
+"par": 7,
+"difficulty": 32
+},
+{
+"id": "ice-3",
+"chapter": "ice",
+"chapterTitle": "Ice",
+"name": "",
+"mode": "step",
+"grid": [
+"#######",
+"#o#ooo#",
+"#ooooo#",
+"#o~##o#",
+"##oHoo#",
+"#######"
+],
+"hint": "",
+"par": 9,
+"difficulty": 41
+},
+{
+"id": "ice-4",
+"chapter": "ice",
+"chapterTitle": "Ice",
+"name": "",
+"mode": "step",
+"grid": [
+"######",
+"#~~Ho#",
+"##~oo#",
+"#~oo##",
+"#oo#o#",
+"#~~oo#",
+"#oooo#",
+"######"
+],
+"hint": "",
+"par": 9,
+"difficulty": 47
+},
+{
+"id": "ice-5",
+"chapter": "ice",
+"chapterTitle": "Ice",
+"name": "",
+"mode": "step",
+"grid": [
+"#########",
+"#.#oo...#",
+"#....#..#",
+"#.....H.#",
+"#~#....o#",
+"#.o.o.#.#",
+"#########"
+],
+"hint": "",
+"par": 10,
+"difficulty": 60
 }
 ]

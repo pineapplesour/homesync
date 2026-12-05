@@ -12,23 +12,6 @@
  },
  {
   "chapter": "steps",
-  "name": "Opposite ends",
-  "hint": "A wall stops one possibility while the other keeps walking. Use that to catch up.",
-  "grid": [
-   "#######",
-   "#o...o#",
-   "#H....#",
-   "#######"
-  ],
-  "v1_grid": [
-   "#########",
-   "#o.....o#",
-   "#...H...#",
-   "#########"
-  ]
- },
- {
-  "chapter": "steps",
   "name": "Four corners",
   "hint": "Push everyone into one corner first, then walk home together.",
   "grid": [
@@ -37,6 +20,30 @@
    "#.H.#",
    "#o.o#",
    "#####"
+  ]
+ },
+ {
+  "chapter": "steps",
+  "name": "Opposite ends",
+  "hint": "A wall stops one possibility while the other keeps walking. Use the walls to let one catch up.",
+  "grid": [
+   "#######",
+   "#o...o#",
+   "#.#.#.#",
+   "#..H..#",
+   "#######"
+  ],
+  "v1_grid": [
+   "#########",
+   "#o.....o#",
+   "#...H...#",
+   "#########"
+  ],
+  "v2_grid": [
+   "#######",
+   "#o...o#",
+   "#H....#",
+   "#######"
   ]
  },
  {

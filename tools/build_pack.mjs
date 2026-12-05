@@ -1,7 +1,8 @@
 // Build a level pack from hand-made intro levels + generated candidates, then playtest every level.
 // usage: node tools/build_pack.mjs v1|v2 OUT.json
 //   v1 = my first design rule: spread each chapter across optimal length (par) and order by par.
-//   v2 = rule after the first playtest: order by measured difficulty, drop "mashable" levels (random bot wins
+//   v2/v3 = rule after the first playtest (v3 = same rule, after the second playtest showed the redesigned
+//        tutorial level was now mashable; the tutorial order also changed): order by measured difficulty, drop "mashable" levels (random bot wins
 //        >= 20% of runs; the candidate filter uses < 12% on 30 runs to leave a margin), drop levels where the merge-two-at-a-time bot gets trapped, and avoid
 //        difficulty drops inside a chapter. See LAB.md.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -29,7 +30,7 @@ for (const ch of CH) {
   const intros = intro.filter((l) => l.chapter === ch.id).slice(0, ch.introN);
   let pool = cand.filter((c) => c.type === ch.type && !used.has(c.seed) && c.grid.length <= 8 && c.grid[0].length <= 9);
   let picks;
-  if (ver === "v1") {
+  if (ver === "v1") { // note: v1 used the first version of "Opposite ends" (v1_grid in intro_levels.json) as level 1-2
     pool = pool.filter((c) => (ch.id === "steps" ? c.report.par <= 9 : true));
     pool.sort((a, b) => a.report.par - b.report.par || a.seed - b.seed);
     picks = spread(pool, ch.n);

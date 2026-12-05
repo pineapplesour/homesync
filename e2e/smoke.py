@@ -76,6 +76,8 @@ with sync_playwright() as p:
         pg.wait_for_selector("#win", timeout=5000)
         stars = pg.locator("#w-stars span:not(.off)").count()
         check(stars == 3, f"[{tag}] par solve gives 3 stars ({stars})")
+        line = pg.inner_text("#w-line")
+        check(line == "🟦⬜⬜⬜⬜🏠", f"[{tag}] share line marks the merging move ({line})")
         pg.screenshot(path=f"{SHOTS}/{tag}-03-win.png")
         pg.click("#w-next")
         pg.wait_for_function("() => location.hash === '#/play/steps-2'")
@@ -151,9 +153,12 @@ with sync_playwright() as p:
             pg.goto(BASE + "#/lab")
             pg.wait_for_selector("#lab-chart svg")
             check(pg.locator("#lab-chart polyline").count() == 2, "lab chart draws first pack and current pack")
+            check("Sensitivity" in pg.inner_text("#lab-formula"), "lab shows the formula and sensitivity analysis")
+            check(pg.locator("#lab-l2 canvas").count() == 3, "lab shows the three versions of level 'Opposite ends'")
             pg.click("#lab-run")
             pg.wait_for_selector("#lab-out .kv", timeout=30000)
             check("Difficulty" in pg.inner_text("#lab-out"), "lab runs bots in the browser")
+            pg.evaluate("() => document.querySelector('.top').style.position = 'static'")  # sticky header would repeat mid-page in a full-page capture
             pg.screenshot(path=f"{SHOTS}/{tag}-08-lab.png", full_page=True)
         else:
             for route, name in [("#/make", "05-make"), ("#/lab", "08-lab"), ("#/play/ice-3", "09-ice")]:
@@ -161,6 +166,7 @@ with sync_playwright() as p:
                 time.sleep(1.2)
                 o = pg.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
                 check(o <= 1, f"[mobile] no horizontal overflow on {route} ({o}px)")
+                if route == "#/lab": pg.evaluate("() => document.querySelector('.top').style.position = 'static'")
                 pg.screenshot(path=f"{SHOTS}/{tag}-{name}.png", full_page=route == "#/lab")
         ctx.close()
     b.close()

@@ -204,3 +204,5 @@ select { height: 48px; border-radius: 14px; border: 0; background: var(--g100); 
 .ai-table td.say { color: var(--g700); font-style: italic; }
 .ai-table tr.hl td { background: var(--b50); }
 .lab .findings { padding-left: 20px; }
+.learn { font-size: 14px; line-height: 1.55; color: var(--g700); margin: -4px 0 14px; max-width: 760px; }
+.learn b { color: var(--g900); }

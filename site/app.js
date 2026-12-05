@@ -291,6 +291,15 @@ function startGame(def, ctx) {
 // ---------------------------------------------------------------- views
 function chapterOf(id) { return LEVELS.find((l) => l.id === id); }
 
+// One idea per chapter, for players who want to know why it works.
+const LEARN = {
+  steps: "<b>The idea.</b> You are not moving one robot, you are moving a set of guesses. A command shrinks the set only when it treats two guesses differently, and a wall is the simplest way to do that.",
+  walls: "<b>Merging two at a time.</b> If every pair of possibilities can be made to meet (and home can be reached), you can always finish: merge one pair, then merge the result with the next one. Merged guesses never split again, because the rules are deterministic. Doing it in few moves is the puzzle.",
+  belts: "<b>Forced moves.</b> After each press, belts carry some guesses further than others. That can line them up, or carry one into a corner where home can no longer be reached.",
+  tilt: "<b>Sensorless parts feeders.</b> Tilting a tray until everything hits a wall is how some factories orient parts without cameras. Fewer stopping points means guesses collapse fast.",
+  ice: "<b>Long jumps.</b> On ice, one press can move two guesses very different distances. That makes outcomes hard to picture, which is why this chapter comes last.",
+};
+
 function viewLevels() {
   view.appendChild($("#tpl-levels").content.cloneNode(true));
   const prog = store.get();
@@ -301,7 +310,7 @@ function viewLevels() {
   chapters.forEach((ch, ci) => {
     const done = ch.levels.filter((l) => prog[l.id]).length;
     const sec = document.createElement("div"); sec.className = "chapter";
-    sec.innerHTML = `<div class="chapter-head"><h3>${ci + 1}. ${ch.title}</h3><span>${done} / ${ch.levels.length} solved</span></div><div class="lvl-grid"></div>`;
+    sec.innerHTML = `<div class="chapter-head"><h3>${ci + 1}. ${ch.title}</h3><span>${done} / ${ch.levels.length} solved</span></div><p class="learn">${LEARN[ch.id] || ""}</p><div class="lvl-grid"></div>`;
     const grid = $(".lvl-grid", sec);
     ch.levels.forEach((l, i) => {
       const p = prog[l.id];
@@ -585,12 +594,12 @@ function renderAI() {
   const solved = rows.filter((r) => r.solved).length, atPar = rows.filter((r) => r.solved && r.moves === r.par).length;
   const ice = AI.chapters.find((c) => c.chapter === "ice"), tilt = AI.chapters.find((c) => c.chapter === "tilt");
   box.innerHTML = `<h3>Test 3, AI first-timer: ${solved} of ${rows.length} levels solved, ${atPar} at par</h3>
-  <p class="note">${AI.model}, ${AI.rule}. One fresh session per level, in the campaign order of the time (ice was chapter 3). Its notes came out in Korean (my machine's language setting), so they are paraphrased here; full transcripts are in <code>tools/ai_playtest/</code>.</p>
+  <p class="note">${AI.model}, ${AI.rule}. One fresh session per level, in the campaign order of the time (ice was chapter 3). A text board with replayable tries is easier than a person's first go in the real UI, so read these as relative results. Its notes came out in Korean (my machine's language setting), so they are paraphrased here; full transcripts are in <code>tools/ai_playtest/</code>.</p>
   <div class="ai-table"><table><thead><tr><th>Chapter</th><th>Solved at par</th><th>AI moves / par</th><th>Bot difficulty (mean)</th></tr></thead><tbody>
   ${AI.chapters.map((c) => `<tr${c.chapter === "ice" ? ' class="hl"' : ""}><td>${C[c.chapter]}</td><td>${c.atPar} / ${c.levels}</td><td>${c.movesOverPar.toFixed(2)}&times;</td><td>${c.botDifficulty}</td></tr>`).join("")}
   </tbody></table></div>
   <ul class="findings">
-  <li><b>The bots and the AI disagree about ice.</b> The bot model rated ice the easiest mechanic chapter (mean ${ice.botDifficulty}), but the AI reached par on ${ice.atPar} of ${ice.levels} ice levels and used ${ice.movesOverPar}&times; par on average, against ${tilt.atPar} of ${tilt.levels} at par on tilt. Sliding makes outcomes hard to picture, which the bots cannot feel. <b>Change:</b> Ice is now the last chapter, and its first level says that one press can move two possibilities very different distances.</li>
+  <li><b>The bots and the AI disagree about ice.</b> The bot model rated ice no harder than the other mechanics (mean ${ice.botDifficulty} vs ${AI.chapters.find((c) => c.chapter === "belts").botDifficulty} for belts and ${tilt.botDifficulty} for tilt), but the AI reached par on ${ice.atPar} of ${ice.levels} ice levels and used ${ice.movesOverPar}&times; par on average, against ${tilt.atPar} of ${tilt.levels} at par on tilt. (Belts were 0 of 5 at par too, but four of them only one move over, so they stayed.) Sliding makes outcomes hard to picture, which the bots cannot feel. <b>Change:</b> Ice is now the last chapter, and its first level says that one press can move two possibilities very different distances.</li>
   <li><b>It thought home was a stopping tile</b> (on ice level 3-2 it wrote that it was confused that possibilities did not stay on home when it pressed right or down). <b>Change:</b> the rules now say home is an ordinary tile and you win the instant the last possibility stands on it.</li>
   <li><b>It gathered everyone first, then walked home</b> (level 1-6: 16 moves, par 11). <b>Change:</b> 1-6 now hints that merging on the way home is shorter.</li>
   <li><b>Overall agreement is weak.</b> Rank correlation between bot difficulty and the AI's moves over par is only &rho; = ${AI.spearman_difficulty_vs_overpar} (par alone: ${AI.spearman_par_vs_overpar}). So the bot score is a useful filter (walls, traps, mashable levels) but not a validated difficulty measure. Next step: the same table with real people.</li>

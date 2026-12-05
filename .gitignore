@@ -5,3 +5,6 @@ tools/out/
 tools/ai_playtest/*.jsonl
 !tools/ai_playtest/playlog.jsonl
 tools/ai_playtest/*.err
+tools/ai_playtest_v4/*.jsonl
+!tools/ai_playtest_v4/playlog.jsonl
+tools/ai_playtest_v4/*.err

@@ -32,10 +32,11 @@ Four level packs are kept in `tools/packs/`:
 2. **v2** fixed level 2, but the fix was so easy that random mashing won 52% of runs.
 3. **v3** uses a third version of that level (random wins 15%) and orders chapters by the bot difficulty score.
 4. **v4** came after the AI first-timer test. The AI reached par on 0 of 5 ice levels but 5 of 5 tilt levels, while the bots rated ice no harder than belts or tilt (mean difficulty 37 vs 41 and 41). So ice moved to the last chapter, and the rules text now says home is an ordinary tile (the AI misread it).
+5. **Re-test** of the 5 ice levels with the new rules text (same model and limits, fresh sessions): par on 0 of 5 again, but 1.60x par instead of 1.85x, and no more confusion about home. Ice stays last. Transcripts in `tools/ai_playtest_v4/transcripts/`.
 
 The difficulty formula and a weight-sensitivity check are on the Lab page. The bots and the AI agree only weakly (rank correlation 0.14), so the score is used as a filter, not as a validated difficulty measure. None of these testers are people. A human playtest is the next step.
 
-Full AI transcripts are in `tools/ai_playtest/transcripts/`. They are in Korean because of the machine's language setting.
+Full AI transcripts are in `tools/ai_playtest/transcripts/` and `tools/ai_playtest_v4/transcripts/`; `python3 tools/ai_summary.py` rebuilds `site/data/ai_playtest.json` from the logs. They are in Korean because of the machine's language setting.
 
 ## Run locally
 

@@ -135,7 +135,8 @@
 <template id="tpl-lab">
   <section class="lab">
     <h1>Lab: how this was tested</h1>
-    <p class="lead small">I could not watch hundreds of people play, so before anyone played, an exact solver and three simulated players played every level, and a small AI model that had never seen the levels played the whole campaign from the rules text, commenting as it went. This page shows what each test found and what I changed. Everything here is recomputed by scripts in the repository (<code>tools/build_pack.mjs</code>, <code>tools/ai_playtest.sh</code>).</p>
+    <p class="lead small">I could not watch hundreds of people play, so before anyone played, an exact solver and three simulated players played every level, and a small AI model that had never seen the levels played the whole campaign from the rules text, commenting as it went. This page shows what each test found and what I changed. Everything here is recomputed by scripts in the repository (<code>tools/build_pack.mjs</code>, <code>tools/ai_playtest.sh</code>, <code>tools/ai_summary.py</code>).</p>
+    <div class="card summary3" id="lab-summary"></div>
     <div class="card">
       <h3>The testers</h3>
       <div class="testers">

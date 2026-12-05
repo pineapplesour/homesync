@@ -1,12 +1,14 @@
-"""Summarise the AI think-aloud playtest (tools/ai_playtest.sh) into site/data/ai_playtest.json.
-usage: python3 tools/ai_summary.py"""
+"""Summarise the AI playtest (tools/ai_playtest.sh) into tools/ai_playtest_raw.json (with the model's notes) and the
+exact numbers the Lab page shows, site/data/ai_playtest.json. A re-test run in tools/ai_playtest_v4/ (if present)
+is added as "retest".   usage: python3 tools/ai_summary.py"""
 import json, re, os, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 levels = json.load(open(os.path.join(HERE, "..", "site", "data", "levels.json")))
-log = [json.loads(l) for l in open(os.path.join(HERE, "ai_playtest", "playlog.jsonl"))]
-rows = []
-for lv in levels:
-    path = os.path.join(HERE, "ai_playtest", lv["id"] + ".jsonl")
+def summarise(run):
+  log = [json.loads(l) for l in open(os.path.join(HERE, run, "playlog.jsonl"))]
+  rows = []
+  for lv in levels:
+    path = os.path.join(HERE, run, lv["id"] + ".jsonl")
     if not os.path.exists(path): continue
     tries = [x for x in log if x["id"] == lv["id"] and x["moves"]]
     win = next((x for x in tries if x["won"]), None)
@@ -17,13 +19,14 @@ for lv in levels:
         if o.get("type") == "assistant":
             for c in o["message"]["content"]:
                 if c.get("type") == "text":
-                    says += [m.strip() for m in re.findall(r"SAY:\s*(.+)", c["text"])]
+                    says.append(c["text"].strip())
         if o.get("type") == "result": result = o.get("result", "")
-    m = re.search(r"RESULT:.*?SAY:\s*(.+)", result)
-    final_say = m.group(1).strip() if m else (says[-1] if says else "")
-    if says and final_say == says[-1]: says = says[:-1]
+    m = re.search(r"confusing or fun:\s*(.+)", result)
+    final_say = m.group(1).strip() if m else ""
+    says = [x for x in says if x and not x.startswith("RESULT:")]
     rows.append({"id": lv["id"], "name": lv.get("name", ""), "par": lv["par"], "difficulty": lv["difficulty"], "tries": len(tries),
                  "solved": bool(win), "moves": len(win["moves"]) if win else None, "say": final_say, "comments": says})
+  return rows
 def rank(x):
     s = sorted(range(len(x)), key=lambda i: x[i]); r = [0] * len(x); i = 0
     while i < len(s):
@@ -36,11 +39,32 @@ def corr(a, b):
     ma, mb = sum(a) / len(a), sum(b) / len(b)
     n = sum((x - ma) * (y - mb) for x, y in zip(a, b)); d = math.sqrt(sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
     return n / d if d else float("nan")
-# effort = tries, with giving up counted as 13 (one more than the limit)
-eff = [r["tries"] if r["solved"] else 13 for r in rows]
-rho = corr(rank([r["difficulty"] for r in rows]), rank(eff))
-rho_par = corr(rank([r["par"] for r in rows]), rank(eff))
-out = {"model": "claude-haiku-5-5", "levels": rows, "spearman_difficulty_vs_tries": round(rho, 2), "spearman_par_vs_tries": round(rho_par, 2)}
-json.dump(out, open(os.path.join(HERE, "ai_playtest_raw.json"), "w"), indent=1, ensure_ascii=False)
-print(json.dumps({k: v for k, v in out.items() if k != "levels"}))
-for r in rows: print(r["id"], r["par"], r["difficulty"], r["tries"], r["solved"], r["moves"], "|", r["say"][:110])
+# chapters in the campaign order at the time of the first test (v3: ice was chapter 3)
+ORDER = ["steps", "walls", "ice", "belts", "tilt"]
+def chapters(rows):
+    out = []
+    for ch in ORDER:
+        rs = [r for r in rows if r["id"].split("-")[0] == ch]
+        if not rs: continue
+        out.append({"chapter": ch, "levels": len(rs), "atPar": sum(1 for r in rs if r["solved"] and r["moves"] == r["par"]),
+                    "solved": sum(1 for r in rs if r["solved"]),
+                    "movesOverPar": round(sum((r["moves"] if r["solved"] else 2 * r["par"]) / r["par"] for r in rs) / len(rs), 2),
+                    "botDifficulty": round(sum(r["difficulty"] for r in rs) / len(rs))})
+    return out
+slim = lambda rows: [{k: r[k] for k in ("id", "name", "par", "difficulty", "tries", "solved", "moves")} for r in sorted(rows, key=lambda r: (ORDER.index(r["id"].split("-")[0]), int(r["id"].split("-")[1])))]
+rows = summarise("ai_playtest")
+# effort = moves over par (all 26 were solved in the first run); giving up would count as 2x par
+over = [(r["moves"] if r["solved"] else 2 * r["par"]) / r["par"] for r in rows]
+rho = corr(rank([r["difficulty"] for r in rows]), rank(over))
+rho_par = corr(rank([r["par"] for r in rows]), rank(over))
+site = {"model": "Claude Haiku 5.5", "date": "2026-12-05", "rule": "at most 12 tries per level, rules text only, board as text",
+        "levels": slim(rows), "chapters": chapters(rows), "spearman_difficulty_vs_overpar": round(rho, 2), "spearman_par_vs_overpar": round(rho_par, 2)}
+raw = {"model": "claude-haiku-5-5", "levels": rows}
+if os.path.exists(os.path.join(HERE, "ai_playtest_v4", "playlog.jsonl")):
+    re_rows = summarise("ai_playtest_v4")
+    site["retest"] = {"note": "re-test after v4 (new rules text: home is an ordinary tile), same model and limits, fresh sessions",
+                      "levels": slim(re_rows), "chapters": chapters(re_rows)}
+    raw["retest"] = re_rows
+json.dump(raw, open(os.path.join(HERE, "ai_playtest_raw.json"), "w"), indent=1, ensure_ascii=False)
+json.dump(site, open(os.path.join(HERE, "..", "site", "data", "ai_playtest.json"), "w"), indent=1, ensure_ascii=False)
+print(json.dumps({k: v for k, v in site.items() if k not in ("levels",)}, ensure_ascii=False))

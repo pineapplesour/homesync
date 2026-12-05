@@ -154,6 +154,7 @@ with sync_playwright() as p:
             pg.goto(BASE + "#/lab")
             pg.wait_for_selector("#lab-chart svg")
             check(pg.locator("#lab-chart polyline").count() == 2, "lab chart draws first pack and current pack")
+            check("three lines" in pg.inner_text("#lab-summary") and "re-test after v4" in pg.inner_text("#lab-ai"), "lab shows the three-line summary and the ice re-test row")
             check("Sensitivity" in pg.inner_text("#lab-formula"), "lab shows the formula and sensitivity analysis")
             check(pg.locator("#lab-l2 canvas").count() == 3, "lab shows the three versions of level 'Opposite ends'")
             check(pg.locator("#t-board").count() == 1 and "|S0| = 4" in pg.inner_text("#t-step").replace("\n", " ").replace("S\n0", "S0"), "classroom card starts with |S0| = 4 on level 1-2")

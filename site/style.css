@@ -213,3 +213,4 @@ select { height: 48px; border-radius: 14px; border: 0; background: var(--g100); 
 .t-step { background: var(--g50); border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 15px; word-break: break-word; }
 .t-step b { display: block; margin: 4px 0; } .t-size { color: var(--g600); font-size: 14px; }
 @media (max-width: 640px) { .teach { grid-template-columns: 1fr; } }
+.summary3 ol { margin: 6px 0 0; padding-left: 20px; } .summary3 li { margin: 6px 0; line-height: 1.5; }

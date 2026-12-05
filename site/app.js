@@ -583,6 +583,12 @@ function viewLab() {
   </ul>`;
   renderAI();
   renderTeach();
+  const re = AI?.retest?.chapters?.[0];
+  $("#lab-summary").innerHTML = `<h3>What changed after testing, in three lines</h3><ol>
+  <li>Level 2 was harder than the next four levels (difficulty ${v1[1].difficulty}), so I redesigned it twice (now ${l2[2][1].difficulty}).</li>
+  <li>Chapters are ordered by the bots' difficulty score instead of by solution length.</li>
+  <li>The AI tester struggled on ice, so ice moved to the last chapter and the home rule was rewritten${re ? `; a re-test on ice went from ${AI.chapters.find((c) => c.chapter === "ice").movesOverPar.toFixed(2)}&times; to ${re.movesOverPar.toFixed(2)}&times; par` : ""}.</li></ol>
+  <p class="note">The details, numbers and scripts are below.</p>`;
   const sel = $("#lab-level");
   sel.innerHTML = LEVELS.map((l) => `<option value="${l.id}">${l.id}${l.name ? " " + l.name : ""}</option>`).join("");
   sel.value = "walls-4";
@@ -637,11 +643,13 @@ function renderAI() {
   <p class="note">${AI.model}, ${AI.rule}. One fresh session per level, in the campaign order of the time (ice was chapter 3). A text board with replayable tries is easier than a person's first go in the real UI, so read these as relative results. Its notes came out in Korean (my machine's language setting), so they are paraphrased here; full transcripts are in <code>tools/ai_playtest/</code>.</p>
   <div class="ai-table"><table><thead><tr><th>Chapter</th><th>Solved at par</th><th>AI moves / par</th><th>Bot difficulty (mean)</th></tr></thead><tbody>
   ${AI.chapters.map((c) => `<tr${c.chapter === "ice" ? ' class="hl"' : ""}><td>${C[c.chapter]}</td><td>${c.atPar} / ${c.levels}</td><td>${c.movesOverPar.toFixed(2)}&times;</td><td>${c.botDifficulty}</td></tr>`).join("")}
+  ${(AI.retest?.chapters || []).map((c) => `<tr class="hl"><td>${C[c.chapter]}, re-test after v4</td><td>${c.atPar} / ${c.levels}</td><td>${c.movesOverPar.toFixed(2)}&times;</td><td>${c.botDifficulty}</td></tr>`).join("")}
   </tbody></table></div>
   <ul class="findings">
   <li><b>The bots and the AI disagree about ice.</b> The bot model rated ice no harder than the other mechanics (mean ${ice.botDifficulty} vs ${AI.chapters.find((c) => c.chapter === "belts").botDifficulty} for belts and ${tilt.botDifficulty} for tilt), but the AI reached par on ${ice.atPar} of ${ice.levels} ice levels and used ${ice.movesOverPar}&times; par on average, against ${tilt.atPar} of ${tilt.levels} at par on tilt. (Belts were 0 of 5 at par too, but four of them only one move over, so they stayed.) Sliding makes outcomes hard to picture, which the bots cannot feel. <b>Change:</b> Ice is now the last chapter, and its first level says that one press can move two possibilities very different distances.</li>
   <li><b>It thought home was a stopping tile</b> (on ice level 3-2 it wrote that it was confused that possibilities did not stay on home when it pressed right or down). <b>Change:</b> the rules now say home is an ordinary tile and you win the instant the last possibility stands on it.</li>
   <li><b>It gathered everyone first, then walked home</b> (level 1-6: 16 moves, par 11). <b>Change:</b> 1-6 now hints that merging on the way home is shorter.</li>
+  ${AI.retest ? (() => { const r = AI.retest.chapters[0]; return `<li><b>Re-test after the change.</b> Same model, same limits, fresh sessions, the new rules text, on the 5 ice levels: ${r.atPar} of ${r.levels} at par, ${r.movesOverPar.toFixed(2)}&times; par on average (was ${ice.atPar} of ${ice.levels} and ${ice.movesOverPar.toFixed(2)}&times;). None of its five notes mention home any more; three still say sliding was hard to predict. So the rules fix worked, and ice is still the hardest mechanic for this tester, which is why it stays last. One run of five levels, so this is a small sample. Transcripts: <code>tools/ai_playtest_v4/</code>.</li>`; })() : ""}
   <li><b>Overall agreement is weak.</b> Rank correlation between bot difficulty and the AI's moves over par is only &rho; = ${AI.spearman_difficulty_vs_overpar} (par alone: ${AI.spearman_par_vs_overpar}). So the bot score is a useful filter (walls, traps, mashable levels) but not a validated difficulty measure. Next step: the same table with real people.</li>
   </ul>`;
 }
